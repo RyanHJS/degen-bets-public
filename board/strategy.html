@@ -6,13 +6,11 @@
   <title>Paper strategy lab · NBA game board</title>
   <link rel="stylesheet" href="assets/style.css?v=readable-1">
   <link rel="stylesheet" href="assets/nav.css?v=readable-1">
-  <link rel="stylesheet" href="assets/strategy.css?v=20261230-simulation">
-  <script>
-    try {
-      if (localStorage.getItem('board-theme') === 'light') document.documentElement.dataset.theme = 'light';
-    } catch {}
-  </script>
-  <script type="module" src="assets/strategy-simulation.mjs"></script>
+  <link rel="stylesheet" href="assets/strategy.css?v=20261230-comparison">
+  <script type="module" src="assets/strategy-simulation.mjs?v=20261230-comparison"></script>
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.mjs"></script>
+  <link rel="stylesheet" href="assets/board-theme.css">
 </head>
 <body class="strategy">
   <a class="skip" href="#main">Skip to strategy lab</a>
@@ -26,12 +24,11 @@
       <a href="strategy.html" aria-current="page">Strategy Lab</a>
       <a href="./#experiments">Experiments</a>
     </nav>
-    <button id="theme-toggle" class="quiet-button" type="button" aria-pressed="false">Light mode</button>
+    <button id="theme-toggle" class="quiet-button" type="button">Light mode</button>
   </header>
   <main id="main">
     <h1>Paper strategy lab</h1>
-    <p class="strategy-intro">Compare single bets and parlays across 5,000 simulations of the same slate. Built-in tickets cost one unit. A Price Lab ticket uses its imported stake. Budget left over stays idle.</p>
-    <p><strong>No reliable betting recommendation.</strong> The ranking reflects your forecast, prices and ranking rule. The simulations estimate outcomes under those assumptions. They do not measure how often the model will be right in real games.</p>
+    <p class="strategy-intro">Compare single bets and parlays across 5,000 simulated slates. These are paper strategies for research.</p>
     <form id="controls" class="panel strategy-controls" aria-label="Simulation settings">
       <label>Slate date<select id="date" disabled></select></label>
       <label>Forecast<select id="version"><option value="v1">V1 frozen</option><option value="v2">V2 experimental</option><option value="v3">V3 market blend</option></select></label>
@@ -44,8 +41,11 @@
       <input id="market-weight" type="range" min="0" max="100" step="1" value="25" form="controls" aria-describedby="market-explanation">
       <output id="market-weight-value" for="market-weight">25%</output>
       <label>DraftKings lines<select id="market-source"><option value="saved">Saved snapshot</option><option value="refreshed">Refreshed quotes</option></select></label>
-      <p id="market-explanation">V3 adjusts the V2 scores to remove the original market blend, then moves them toward the score implied by the sportsbook spread and total. At 25%, the market supplies one quarter of the new score estimate. At 0%, V3 uses the adjusted model estimate alone. The slider controls the blend. Confidence in actual games requires checking forecasts against later results.</p>
-      <div id="market-sources" role="status"></div>
+      <details>
+        <summary>V3 market inputs and method</summary>
+        <p id="market-explanation">V3 adjusts the V2 scores to remove the original market blend, then moves them toward the score implied by the sportsbook spread and total. At 25%, the market supplies one quarter of the new score estimate. At 0%, V3 uses the adjusted model estimate alone. The slider controls the blend. Confidence in actual games requires checking forecasts against later results.</p>
+        <div id="market-sources" role="status"></div>
+      </details>
     </section>
     <div class="strategy-prices">
       <button id="refresh" class="secondary-button" type="button" disabled>Refresh slate prices</button>
@@ -59,28 +59,57 @@
     <button id="run-simulation" class="secondary-button strategy-run" type="submit" form="controls" disabled>Run simulation</button>
     <p id="status" role="status">Loading local forecasts…</p>
     <section id="results" hidden aria-labelledby="comparison-heading">
-      <div class="strategy-lead panel" role="status">
-        <span>Best simulated choice for this ranking</span>
-        <h2 id="leader"></h2>
-        <p id="criterion"></p>
-        <p id="leader-risk"></p>
-        <p id="active" hidden></p>
+      <div class="strategy-comparison-header">
+        <h2 id="comparison-heading" tabindex="-1">Slate comparison</h2>
+        <a id="back-to-settings" href="#controls">Back to settings</a>
       </div>
-      <p class="strategy-note"><strong>480-game historical replay.</strong> Stat Desk picked 315 actual winners in 480 completed games. At $10 per pick, the replay lost $242.79 on $4,800 staked using archived DraftKings closing prices from ESPN. Prices at pick time are unknown. The comparisons below simulate one slate with different ticket rules and prices, so their average net is on a different scale from that replay’s total loss.</p>
-      <h2 id="comparison-heading">Slate comparison</h2>
-      <p class="strategy-note">Each draw represents one simulated day. A day is profitable when payout exceeds stake, flat when they match, and losing when payout is lower.</p>
-      <div class="strategy-key" aria-hidden="true"><span>Profitable</span><span>Flat</span><span>Losing</span></div>
-      <div id="scenarios" class="strategy-grid"></div>
-      <details id="coverage" class="panel strategy-coverage">
-        <summary id="coverage-label"></summary>
-        <ul id="issues"></ul>
-      </details>
+      <p id="run-summary" class="strategy-note"></p>
+      <div class="strategy-comparison">
+        <div>
+          <div class="panel strategy-overview">
+            <table class="strategy-table" aria-label="Strategies in ranked order">
+              <thead><tr>
+                <th scope="col">Strategy</th>
+                <th scope="col">Profit chance</th>
+                <th scope="col"><span title="Best 5% average net">Best 5%<br>avg.</span></th>
+                <th scope="col"><span title="5th-percentile net">5th pct.<br>net</span></th>
+                <th scope="col">Avg. net</th>
+              </tr></thead>
+              <tbody id="scenarios"></tbody>
+            </table>
+          </div>
+          <details class="strategy-guide">
+            <summary>How to read the comparison</summary>
+            <p id="criterion"></p>
+            <ul>
+              <li><strong>Profit chance</strong> is the share of simulated slates with net above zero.</li>
+              <li><strong>Best 5% average</strong> is the average net of the 250 highest results.</li>
+              <li><strong>5th-percentile net</strong> is the highest net among the 250 worst results.</li>
+              <li><strong>Average net</strong> is the average of all 5,000 results. Net is payout minus stake.</li>
+            </ul>
+          </details>
+          <details id="coverage" class="strategy-guide">
+            <summary id="coverage-label"></summary>
+            <ul id="issues"></ul>
+          </details>
+        </div>
+        <div id="desktop-detail" class="panel strategy-desktop-detail">
+          <div id="scenario-detail"></div>
+        </div>
+      </div>
+      <dialog id="mobile-detail" class="strategy-dialog" aria-labelledby="scenario-heading">
+        <div class="strategy-dialog-toolbar"><button id="close-detail" type="button" class="secondary-button" autofocus>Back to comparison</button></div>
+      </dialog>
     </section>
-    <section class="strategy-method" aria-labelledby="method-heading">
-      <h2 id="method-heading">How to read these estimates</h2>
+    <details class="strategy-guide strategy-method">
+      <summary>Simulation method and limitations</summary>
       <p>Each game contributes 5,000 paired home and away scores. Rows are shuffled separately for each game to model cross-game independence. Every ticket uses the same row for a given game in a given slate draw. A push refunds a single or voids that parlay leg. A losing leg settles the parlay at zero.</p>
-      <p>Parlay payouts multiply individual decimal prices, but any losing leg can cost the whole ticket. The 5th-percentile net marks the cutoff for the worst 250 draws. Upside averages the best 250 draws. Forecast error, lineup changes, price movement and correlations across games can change real results.</p>
-    </section>
+      <p>Built-in tickets cost one unit. A Price Lab ticket uses its imported stake. Budget left over stays idle. Parlay payouts multiply individual decimal prices. Forecast error, lineup changes, price movement and correlations across games can change real results.</p>
+    </details>
+    <details class="strategy-guide strategy-method">
+      <summary>480-game historical replay</summary>
+      <p>Stat Desk picked 315 actual winners in 480 completed games. At $10 per pick, the replay lost $242.79 on $4,800 staked using archived DraftKings closing prices from ESPN. Prices at pick time are unknown. The Strategy Lab compares simulated results for one slate.</p>
+    </details>
   </main>
 </body>
 </html>

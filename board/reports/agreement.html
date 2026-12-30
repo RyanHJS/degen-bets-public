@@ -1,6 +1,23 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forecast agreement and actual winners</title>
-<style>body{max-width:1150px;margin:35px auto;padding:0 22px;font:16px/1.55 system-ui;color:#17231d;background:#f6f4ed}h1{font-size:30px;line-height:1.2}h2{font-size:21px;margin-top:30px}.table{overflow:auto}table{border-collapse:collapse;background:white;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border:1px solid #c8d1c8;vertical-align:top}th{background:#e4ebe1}.note{background:#e4ebe1;padding:16px}small{overflow-wrap:anywhere}a{color:#145c42}</style>
-<nav><a href="../index.html">Forecast workspace</a> · <a href="../data/">Local forecast report</a> · <a href="../experiments/">Learning notebooks</a></nav>
+<style>body{max-width:1150px;margin:35px auto;padding:0 22px;font:16px/1.55 system-ui;;}h1{font-size:30px;line-height:1.2}h2{font-size:21px;margin-top:30px}.table{overflow:auto}table{border-collapse:collapse;;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border:1px solid var(--border);vertical-align:top}th{}.note{;padding:16px}small{overflow-wrap:anywhere}a{}</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.mjs"></script>
+<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/documents.css">
+<body class="document">
+<header class="lab-nav">
+  <a class="lab-brand" href="../index.html">Degen Bets</a>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">Game Board</a>
+    <a href="../strategy.html">Strategy Lab</a>
+    <a href="../history.html">Final Scores</a>
+    <a href="../experiments/index.html">Notebooks</a>
+  </nav>
+  <button id="theme-toggle" type="button">Light mode</button>
+</header>
+<main>
+<p><a href="../data/">Local forecast report</a></p>
+
 <h1>Agreement is not the same as picking real winners</h1>
 <p class="note">The V1 winner blend agreed with Desk on 102 of 107 historical holdout games and picked 73 actual winners. The paired market favorite picked 72. A one-game gain does not establish a repeatable betting edge.</p>
 <h2>Recomputed audited holdout · December 16–29, 2026</h2>
@@ -15,4 +32,7 @@
 <p>Desk extraction: 2026-12-30T05:45:13.151151+00:00. Desk site built string, timezone unspecified: 2026-12-30 00:39. Desk source-odds timestamp: 2026-12-30T00:39:47.975879-05:00. V1 source cutoff: 2026-12-30T06:20:46.878048+00:00. Experimental V2 cutoff: 2026-12-30T06:50:17.123225+00:00. These snapshots differ. Input, injury, price, and publication timing can explain disagreements.</p>
 <p>An outright lean answers who is more likely to win. A wagering decision also needs a verified current price. No live Bet365 quote is available here and no price is fabricated. For example, a frozen draft 57.66% probability requires a much cheaper price than illustrative -371, whose break-even rate is 78.77%. Draft probabilities are not calibrated betting recommendations. The pricing notebook lets you enter your own dated quote, preserve spread pushes, and inspect estimated return.</p>
 <p>V2 is experimental. Recent minutes, player scoring-rate proxies, rest adjustments, and inferred rotations are assumptions rather than verified pregame lineups or causal player effects. Agreement with Desk is not validation against future outcomes. December 31 inputs can change after intervening games.</p>
-<small>Source integrity prefixes, for reproducibility only. forecasts: d6887011d86d, metrics: f15ac71258a2, desk: 949f2271c0e3, desk_manifest: fbc6782f55f1, v1: 43331627e6b6, v2: 52037fbae37c. This standalone HTML uses no remote assets and needs no server to read.</small></html>
+<small>Source integrity prefixes, for reproducibility only. forecasts: d6887011d86d, metrics: f15ac71258a2, desk: 949f2271c0e3, desk_manifest: fbc6782f55f1, v1: 43331627e6b6, v2: 52037fbae37c. This standalone HTML uses no remote assets and needs no server to read.</small>
+</main>
+</body>
+</html>

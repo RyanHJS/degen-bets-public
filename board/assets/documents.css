@@ -1,0 +1,81 @@
+body.document, body.jp-Notebook.document {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.document .lab-nav { padding-block: 8px; }
+.document > main {
+  box-sizing: border-box;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px);
+  overflow-wrap: anywhere;
+}
+.document h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.15; }
+.document :is(a, summary) { color: var(--lime); }
+.document a { text-decoration: underline; text-underline-offset: 2px; }
+.document summary { cursor: pointer; }
+.document :is(.table, .table-scroll) { overflow-x: auto; }
+.document table { border-collapse: collapse; background: var(--panel); }
+.document :is(th, td) {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+}
+.document th, .document .note { background: var(--panel-hi); }
+.document article { border-color: var(--border); }
+.document .date, .document #history-status { color: var(--muted); }
+.document :is(input, select, button) { font: inherit; }
+.document :is(input, select, #refresh-results button) {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--panel-hi);
+  color: var(--text);
+}
+.document #refresh-results { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.document #result-date { display: block; }
+.document #refresh-results button { cursor: pointer; }
+.document.jp-Notebook {
+  --jp-layout-color0: var(--bg);
+  --jp-layout-color1: var(--panel);
+  --jp-layout-color2: var(--panel-hi);
+  --jp-layout-color3: var(--border);
+  --jp-border-color1: var(--border);
+  --jp-border-color2: var(--border);
+  --jp-content-font-family: inherit;
+  --jp-content-font-size1: 16px;
+  --jp-content-font-color0: var(--text);
+  --jp-content-font-color1: var(--text);
+  --jp-content-font-color2: var(--muted);
+  --jp-content-font-color3: var(--dim);
+  --jp-ui-font-color0: var(--text);
+  --jp-ui-font-color1: var(--text);
+  --jp-ui-font-color2: var(--muted);
+  --jp-ui-font-color3: var(--dim);
+  --jp-content-link-color: var(--lime);
+  --jp-cell-editor-background: var(--panel-hi);
+  --jp-cell-editor-border-color: var(--border);
+  --jp-rendermime-error-background: var(--tint-danger);
+}
+.document.jp-Notebook :is(.highlight, .highlight pre, pre code) {
+  background: var(--panel-hi);
+  color: var(--text);
+}
+.document.jp-Notebook .highlight span { color: inherit; background: transparent; }
+.document.jp-Notebook .highlight :is(.k, .kn, .kc, .nb) { color: var(--lime); }
+.document.jp-Notebook .highlight :is(.s, .s1, .s2, .mi, .mf) { color: var(--orange); }
+.document.jp-Notebook .highlight :is(.c, .c1, .cm) { color: var(--muted); }
+.document.jp-Notebook .jp-OutputArea-output { overflow-x: auto; }
+.document.jp-Notebook :is(img, svg) { max-width: 100%; height: auto; }
+@media (max-width: 580px) {
+  .document.jp-Notebook :is(.jp-InputPrompt, .jp-OutputPrompt) { display: none; }
+  .document.jp-Notebook .jp-Cell { padding-inline: 0; }
+}

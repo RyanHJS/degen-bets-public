@@ -1,5 +1,5 @@
 import {decimalOdds} from './risk.mjs';
-import {compareStrategies, objectives} from './strategy-model.mjs?v=20261230-simulation';
+import {compareStrategies, objectives} from './strategy-model.mjs?v=20261230-upside';
 
 const byId = id => document.getElementById(id);
 const controls = byId('controls');
@@ -11,6 +11,13 @@ const objective = byId('objective');
 const marketWeight = byId('market-weight');
 const marketSource = byId('market-source');
 const priceStatus = byId('price-status');
+const results = byId('results');
+const scenarioRows = byId('scenarios');
+const scenarioDetail = byId('scenario-detail');
+const desktopDetail = byId('desktop-detail');
+const mobileDetail = byId('mobile-detail');
+const comparisonHeading = byId('comparison-heading');
+const narrow = matchMedia('(max-width: 800px)');
 const params = new URLSearchParams(location.search);
 const markets = ['moneyline', 'spread'];
 const refreshed = new Map();
@@ -20,6 +27,8 @@ let v2Games = new Map();
 let v3;
 let marketOdds = {};
 let marketSources = {};
+let scenarios = [];
+let selectedScenarioId;
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -64,19 +73,6 @@ try {
     marketWeight.value = String(Number(storedWeight) * 100);
   }
 } catch {}
-
-const theme = byId('theme-toggle');
-function applyTheme(value) {
-  document.documentElement.dataset.theme = value;
-  theme.textContent = value === 'light' ? 'Dark mode' : 'Light mode';
-  theme.setAttribute('aria-pressed', String(value === 'light'));
-}
-applyTheme(document.documentElement.dataset.theme ?? 'dark');
-theme.addEventListener('click', () => {
-  const value = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  applyTheme(value);
-  try { localStorage.setItem('board-theme', value); } catch {}
-});
 
 function savedPrices(game, market, odds = game.odds) {
   const captured = Date.parse(odds?.fetchedAt);
@@ -127,42 +123,128 @@ function prepareSlate(injury) {
   });
 }
 
-function ticketMarkup(legs, unit) {
+function ticketMarkup(legs, {stakeCents, returnCents}, importedTicket) {
   const picks = legs.map(leg => {
     const selection = leg.market === 'spread' ? `spread ${signed(leg.line)}` : 'moneyline';
-    if (!leg.capturedAt) return `<li><strong>${escape(leg.team)} ${escape(selection)} · ${leg.decimal.toFixed(3)}</strong>
-      <span>${escape(leg.matchup)} · Imported from Price Lab</span></li>`;
+    const captured = Number.isFinite(Date.parse(leg.capturedAt)) ? `Captured ${stamp(leg.capturedAt)}` : '';
     const update = Number.isFinite(Date.parse(leg.updatedAt)) ? `Book update ${stamp(leg.updatedAt)}` : 'Book update time unknown';
-    return `<li><strong>${escape(leg.team)} ${escape(selection)} · ${leg.decimal.toFixed(3)}</strong>
-      <span>${escape(leg.matchup)} · ${escape(leg.book)} · captured ${escape(stamp(leg.capturedAt))}</span>
-      <span>${escape(leg.source)} · ${escape(update)}</span></li>`;
+    const provenance = [importedTicket ? 'Imported from Price Lab' : '', leg.book].filter(Boolean).join(' · ');
+    const source = /^https:\/\//i.test(leg.source ?? '')
+      ? `<a href="${escape(leg.source)}" target="_blank" rel="noopener noreferrer">Quote source</a>`
+      : escape(leg.source);
+    return `<li><div class="strategy-pick"><strong>${escape(leg.team)} ${escape(selection)}</strong>
+      <span>${leg.decimal.toFixed(3)} decimal</span></div>
+      <small>${escape(leg.matchup)}</small>
+      <small>${escape(provenance)}${source ? ` · ${source}` : ''}</small>
+      ${captured ? `<small>${escape(captured)} · ${escape(update)}</small>` : ''}</li>`;
   }).join('');
-  return `<li><strong>${money(unit)} · ${legs.length === 1 ? 'Single' : `${legs.length}-leg parlay`}</strong><ul>${picks}</ul></li>`;
+  return `<li class="strategy-ticket">
+    <strong>${legs.length === 1 ? 'Single' : `${legs.length}-leg parlay`}</strong><ul>${picks}</ul>
+    <dl class="strategy-ticket-values">
+      <div><dt>Stake</dt><dd>${money(stakeCents / 100)}</dd></div>
+      <div><dt>Win return incl. stake</dt><dd>${money(returnCents / 100)}</dd></div>
+      <div><dt>Net profit if won</dt><dd>${money((returnCents - stakeCents) / 100)}</dd></div>
+    </dl></li>`;
 }
 
-function scenarioMarkup(scenario, unit, rank) {
-  const {id, name, rule, available, tickets, profitable, flat, losing} = scenario;
+function upsideMarkup({drawCount, profitThresholds, best, fullWin}) {
+  const frequency = draws => `${rate(draws / drawCount * 100)}% · ${count(draws)} of ${count(drawCount)}`;
+  return `<section class="strategy-upside">
+    <h4>Profit targets</h4>
+    <dl>${profitThresholds.map(({percent, netCents, draws}) => `<div>
+      <dt><strong>${money(netCents / 100)} or more</strong> <small>(+${percent}% of stake)</small></dt>
+      <dd>${frequency(draws)}</dd>
+    </div>`).join('')}</dl>
+    <dl class="strategy-best">
+      <div><dt>Best simulated net</dt><dd>${money(best.netCents / 100)} <small>${frequency(best.draws)}</small></dd></div>
+      <div><dt>Quoted net if every ticket wins</dt><dd>${money(fullWin.netCents / 100)}</dd></div>
+    </dl>
+  </section>`;
+}
+
+function comparisonRow({id, name, available, profitable, upside, tail, net}, index) {
+  const label = `<span class="strategy-row-rank" aria-hidden="true">${index + 1}.</span> ${name}`;
+  return available ? `<tr data-scenario="${id}">
+    <th scope="row"><button type="button" data-select-scenario="${id}" aria-controls="scenario-detail" aria-pressed="false">${label}</button></th>
+    <td class="strategy-profit">${rate(profitable)}%</td>
+    <td>${money(upside)}</td><td>${money(tail)}</td><td>${money(net)}</td>
+  </tr>` : `<tr data-scenario="${id}"><th scope="row">${name}</th>
+    <td class="strategy-unavailable" colspan="4">Unavailable</td></tr>`;
+}
+
+function scenarioMarkup(scenario) {
+  const {id, name, rule, tickets, profitable, flat, losing, fullWin} = scenario;
   const outcomes = [['Profitable', profitable, scenario.profitableDraws], ['Flat', flat, scenario.flatDraws],
     ['Losing', losing, scenario.losingDraws]];
-  const amounts = [['Staked', scenario.staked], ['Idle cash', scenario.idle], ['Avg. payout', scenario.payout],
-    ['Avg. net', scenario.net], ['5th-percentile net', scenario.tail], ['Best 5% avg. net', scenario.upside]];
-  return `<article class="panel strategy-card" data-scenario="${id}">
-    <h3>${available ? `<span class="strategy-rank">${rank}</span>` : ''}${name}</h3>
+  const amounts = [['Staked', scenario.staked], ['Idle cash', scenario.idle],
+    ['Average payout', scenario.payout], ['Average net', scenario.net], ['Best 5% average net', scenario.upside], ['5th-percentile net', scenario.tail]];
+  return `<article class="strategy-card" aria-labelledby="scenario-heading">
+    <h3 id="scenario-heading">${name}</h3>
     <p>${rule}</p>
-    ${available ? `<div class="strategy-bar" aria-hidden="true">${outcomes.map(([, value]) => `<span style="width:${value}%"></span>`).join('')}</div>
+    ${tickets.length ? upsideMarkup(scenario) : '<p>No tickets. Every simulated slate broke even.</p>'}
+    <div class="strategy-bar" aria-hidden="true">${outcomes.map(([, value]) => `<span style="width:${value}%"></span>`).join('')}</div>
     <dl class="strategy-frequency">${outcomes.map(([label, value, draws]) => `<div><dt>${label}</dt>
-      <dd><span class="sr-only">${count(draws)} of ${count(scenario.drawCount)} (${rate(value)}%)</span>
-        <span aria-hidden="true"><strong data-count="${draws}">${count(draws)}</strong> of ${count(scenario.drawCount)} <small>(${rate(value)}%)</small></span></dd>
+      <dd><strong>${count(draws)}</strong> <small>${rate(value)}%</small></dd>
     </div>`).join('')}</dl>
     <dl class="strategy-amounts">${amounts.map(([label, value]) => `<div><dt>${label}</dt><dd>${money(value)}</dd></div>`).join('')}</dl>
-    <details><summary>Payout math and example</summary>
-      ${auditMarkup(scenario)}
-      ${tickets.length ? `<h4>Paper tickets and quote sources</h4>
-        <ol class="strategy-tickets">${tickets.map(ticket => ticketMarkup(ticket, id === 'price-ticket' ? scenario.staked : unit)).join('')}</ol>` : ''}
-    </details>
-    ` : '<p class="strategy-unavailable">Unavailable with the current prices, forecast coverage or budget.</p>'}
+    ${tickets.length ? `<h4>Paper tickets</h4>
+      <ol class="strategy-tickets">${tickets.map((ticket, index) => ticketMarkup(ticket, fullWin.tickets[index], id === 'price-ticket')).join('')}</ol>` : ''}
+    <details><summary>Payout math and example</summary>${auditMarkup(scenario)}</details>
     </article>`;
 }
+
+function selectScenario(id) {
+  const scenario = scenarios.find(item => item.id === id && item.available);
+  if (!scenario) return;
+  selectedScenarioId = id;
+  for (const button of scenarioRows.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.selectScenario === id));
+  }
+  scenarioDetail.innerHTML = scenarioMarkup(scenario);
+  desktopDetail.scrollTop = 0;
+  mobileDetail.scrollTop = 0;
+}
+
+function syncDetailLayout() {
+  const holder = narrow.matches ? mobileDetail : desktopDetail;
+  if (scenarioDetail.parentElement !== holder) holder.append(scenarioDetail);
+  if (!narrow.matches) {
+    if (mobileDetail.open) mobileDetail.close();
+    return;
+  }
+  const id = history.state?.strategyDetail;
+  if (id && !results.hidden && scenarios.some(item => item.id === id && item.available)) {
+    selectScenario(id);
+    if (!mobileDetail.open) mobileDetail.showModal();
+  } else if (mobileDetail.open) {
+    mobileDetail.close();
+    scenarioRows.querySelector('button[aria-pressed="true"]')?.focus({preventScroll: true});
+  }
+}
+
+scenarioRows.addEventListener('click', event => {
+  const button = event.target.closest('button[data-select-scenario]');
+  if (!button) return;
+  const id = button.dataset.selectScenario;
+  if (narrow.matches) {
+    history.pushState({...history.state, strategyDetail: id}, '');
+    syncDetailLayout();
+  } else {
+    selectScenario(id);
+  }
+});
+byId('close-detail').addEventListener('click', () => history.back());
+mobileDetail.addEventListener('cancel', event => {
+  event.preventDefault();
+  history.back();
+});
+addEventListener('popstate', syncDetailLayout);
+narrow.addEventListener('change', syncDetailLayout);
+byId('back-to-settings').addEventListener('click', event => {
+  event.preventDefault();
+  date.focus({preventScroll: true});
+  controls.scrollIntoView({behavior: 'instant', block: 'start'});
+});
 
 function auditMarkup({drawCount, totalPayoutCents, payout, staked, net, losingDraws, losing, example, tickets}) {
   const examplePayout = example.payoutCents / 100;
@@ -204,7 +286,7 @@ function renderMarketSources(slate) {
   if (!v3?.buildV3) {
     sources.textContent = 'V3 model unavailable.';
   } else if (marketWeight.valueAsNumber === 0) {
-    sources.textContent = '0% market influence on scores. Ticket prices and their sources are listed in each payout audit.';
+    sources.textContent = '0% market influence on scores. Ticket prices and their sources are listed in each strategy’s details.';
   } else {
     const inputs = slate.filter(game => game.marketInput);
     const missing = inputs.length < slate.length;
@@ -218,7 +300,11 @@ function renderMarketSources(slate) {
 
 function showSettings() {
   if (!snapshot) return;
-  byId('results').hidden = true;
+  results.hidden = true;
+  if (mobileDetail.open) {
+    mobileDetail.close();
+    history.replaceState(null, '');
+  }
   const ticket = activeTicket();
   const game = ticket && slateGames(date.value).find(game => game.id === ticket.gameId);
   byId('imported-ticket').hidden = params.get('ticket') !== 'price';
@@ -237,21 +323,6 @@ function showSettings() {
     : 'Run the simulation to compare these settings.';
 }
 
-function animateCounts() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const counters = [...byId('scenarios').querySelectorAll('[data-count]')];
-  const start = performance.now();
-  function frame(now) {
-    if (!counters[0]?.isConnected || byId('results').hidden) return;
-    const progress = Math.min(1, Math.max(0, (now - start) / 420));
-    for (const counter of counters) {
-      counter.textContent = count(Math.round(Number(counter.dataset.count) * (1 - (1 - progress) ** 3)));
-    }
-    if (progress < 1) requestAnimationFrame(frame);
-  }
-  frame(start);
-}
-
 function simulate(event) {
   event.preventDefault();
   if (!snapshot || !controls.checkValidity()) return;
@@ -260,25 +331,23 @@ function simulate(event) {
   const unit = byId('unit').valueAsNumber;
   const budget = byId('budget').valueAsNumber;
   const criterion = objective.value;
-  const {scenarios, issues, modeledGames} = compareStrategies(slate, {unit, budget, objective: criterion, priceTicket: activeTicket()});
+  const comparison = compareStrategies(slate, {unit, budget, objective: criterion, priceTicket: activeTicket()});
+  const {issues, modeledGames} = comparison;
+  scenarios = comparison.scenarios;
   const subtitle = modeledGames ? `${modeledGames} of ${slate.length} games modeled · 5,000 simulated slates` : 'No paired game draws available for this selection';
-  status.textContent = `${date.value} · ${version.selectedOptions[0].textContent} · ${subtitle}`;
-  const leader = scenarios[0];
-  byId('leader').textContent = leader.name;
+  status.textContent = 'Simulation complete.';
+  byId('run-summary').textContent = `${date.value} · ${version.selectedOptions[0].textContent} · ${objectives[criterion].label} · ${subtitle}`;
   byId('criterion').textContent = objectives[criterion].rule;
-  byId('leader-risk').textContent = leader.staked
-    ? `Lost money on ${count(leader.losingDraws)} of ${count(leader.drawCount)} days (${rate(leader.losing)}%). Average net ${money(leader.net)}. 5th-percentile net ${money(leader.tail)}.`
-    : 'The budget stayed idle. All 5,000 simulated days finished flat.';
-  const active = leader.id === 'no-bet'
-    ? scenarios.find(scenario => scenario.available && scenario.staked > 0) : null;
-  byId('active').hidden = !active;
-  byId('active').textContent = active ? `Best active scenario · ${active.name} · ${rate(active.losing)}% losing days.` : '';
-  byId('scenarios').innerHTML = scenarios.map((scenario, index) => scenarioMarkup(scenario, unit, index + 1)).join('');
+  scenarioRows.innerHTML = scenarios.map(comparisonRow).join('');
+  const selection = scenarios.find(scenario => scenario.id === selectedScenarioId && scenario.available) ?? scenarios[0];
+  selectScenario(selection.id);
   byId('coverage').hidden = !issues.length;
   byId('coverage-label').textContent = `Incomplete input coverage · ${issues.length} ${issues.length === 1 ? 'note' : 'notes'}`;
   byId('issues').innerHTML = issues.map(issue => `<li>${escape(issue)}</li>`).join('');
-  byId('results').hidden = false;
-  animateCounts();
+  results.hidden = false;
+  syncDetailLayout();
+  comparisonHeading.focus({preventScroll: true});
+  comparisonHeading.scrollIntoView({behavior: 'instant', block: 'start'});
 }
 
 controls.addEventListener('submit', simulate);

@@ -23,6 +23,12 @@ test('one spread at decimal 2 refunds pushes and stays within the daily budget',
     [spread.staked, spread.idle, spread.payout, spread.net, spread.profitable, spread.flat, spread.losing, spread.tail],
     [10, 5, 12.5, 2.5, 50, 25, 25, -10],
   );
+  assert.deepEqual(spread.profitThresholds, [
+    {percent: 25, netCents: 250, draws: 2500},
+    {percent: 50, netCents: 500, draws: 2500},
+    {percent: 100, netCents: 1000, draws: 2500},
+  ]);
+  assert.deepEqual(spread.best, {netCents: 1000, draws: 2500});
   assert.equal(scenarios[0].id, 'no-bet');
 });
 
@@ -38,6 +44,10 @@ test('the mixed strategy voids a push and shares a game result between its singl
     [['A', 'moneyline']], [['B', 'moneyline'], ['A', 'spread']],
   ]);
   assert.deepEqual([mixed.staked, mixed.profitable, mixed.losing, mixed.tail, mixed.upside], [20, 75, 25, -20, 17]);
+  assert.deepEqual(mixed.fullWin, {
+    netCents: 1700,
+    tickets: [{stakeCents: 1000, returnCents: 1500}, {stakeCents: 1000, returnCents: 2200}],
+  });
 });
 
 test('a three-leg slate parlay can use one unit and keeps the rest idle', () => {

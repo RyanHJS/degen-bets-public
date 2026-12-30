@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101212">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="An NBA forecast lab. Explore score simulations, compare a quoted price, and understand the uncertainty.">
   <title>Degen Bets — NBA forecast lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c7f46b'/%3E%3Cpath d='M18 16h13c22 0 22 32 0 32H18zm10 9v14h4c9 0 9-14 0-14z' fill='%23101212'/%3E%3C/svg%3E">
-  <script>
-    try {
-      if (localStorage.getItem('board-theme') === 'light') document.documentElement.dataset.theme = 'light';
-    } catch {}
-  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2357ff79'/%3E%3Cpath d='M18 16h13c22 0 22 32 0 32H18zm10 9v14h4c9 0 9-14 0-14z' fill='%23001707'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css?v=readable-1">
   <link rel="stylesheet" href="assets/nav.css?v=readable-1">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.mjs"></script>
+  <link rel="stylesheet" href="assets/board-theme.css">
 </head>
 <body class="forecast-board">
   <a class="skip" href="#main">Skip to dashboard</a>
@@ -28,7 +26,7 @@
       <a href="#experiments">Experiments</a>
       <a href="history.html">Results</a>
     </nav>
-    <button id="theme-toggle" type="button" aria-pressed="false">Light mode</button>
+    <button id="theme-toggle" type="button">Light mode</button>
   </header>
     <main id="main">
       <div class="page-heading"><h1>NBA forecast board</h1></div>
@@ -39,11 +37,19 @@
         <div class="version-tabs" role="group" aria-label="Forecast version"><button data-version="v1" class="selected">V1 frozen</button><button data-version="v2">V2 experimental</button><button data-version="v3">V3 market blend</button></div>
       </div>
       <p id="version-description" class="version-description">V1 uses historical scores with 25% market weight when the saved spread and total are available.</p>
-      <div class="injury-controls">
-        <button id="refresh-injuries" class="secondary-button" type="button" disabled>Refresh NBA injuries</button>
-        <p id="injury-status" role="status">Refresh ESPN matchup injury reports.</p>
-        <ul id="live-injuries" hidden></ul>
-      </div>
+      <section class="panel injury-panel" aria-labelledby="injury-heading">
+        <div class="injury-header">
+          <h2 id="injury-heading">NBA injury reports</h2>
+          <button id="refresh-injuries" class="secondary-button" type="button" disabled>Refresh NBA injuries</button>
+        </div>
+        <p id="injury-status" class="injury-status" role="status">Loading injury report coverage…</p>
+        <p id="injury-model" class="injury-meta"></p>
+        <ul id="injury-coverage" class="injury-coverage"></ul>
+        <details id="injury-detail" hidden>
+          <summary>Report sources and player updates</summary>
+          <div id="live-injuries"></div>
+        </details>
+      </section>
       <section id="v3-controls" aria-label="V3 market settings" hidden>
         <div class="market-controls">
           <label for="market-weight">Market weight <output id="weight-value" for="market-weight">25%</output>
@@ -65,9 +71,9 @@
         <div class="panel-foot">V1 can use sportsbook lines as model inputs. <a href="#methodology">Know the limitations ↗</a></div>
       </section>
       <div class="lab-grid">
-        <section id="price-lab" class="panel price-panel"><div class="panel-heading"><div><div class="eyebrow">CHECK A SPORTSBOOK PRICE</div><h2>Price Lab</h2><p>Fetch a quote for this selection or enter a Bet365 price manually.</p></div><span class="section-icon">⇄</span></div>
+        <section id="price-lab" class="panel price-panel"><div class="panel-heading"><div><div class="eyebrow">CHECK A SPORTSBOOK PRICE</div><h2>Price Lab</h2><p>Fetch a DraftKings quote or enter a price from your sportsbook.</p></div><span class="section-icon">⇄</span></div>
           <section class="saved-stake" aria-labelledby="saved-stake-title"><h3 id="saved-stake-title">Saved moneyline example</h3><div id="saved-stake-result" aria-live="polite"></div></section>
-          <form id="price-form"><label>Matchup<select id="price-game" name="game"></select></label><div class="form-row"><label>Market<select id="price-market" name="market"><option value="moneyline">Moneyline</option><option value="spread">Point spread</option><option value="total">Game total</option></select></label><label>Selection<select id="price-side" name="side"><option value="home">Home</option><option value="away">Away</option></select></label></div><div class="form-row"><label>Line <span class="label-note">selected team / total</span><input id="price-line" name="line" type="number" step="any" placeholder="Not needed for ML" disabled></label><label>Odds format<select id="price-format" name="format"><option value="decimal">Decimal</option><option value="american">American</option></select></label><label>Book odds<input id="price-odds" name="odds" type="number" step="any" placeholder="e.g. 1.91" required></label></div><div class="form-row"><label>Quote captured at<input id="price-captured" name="captured" type="datetime-local" step="any" required></label><label>Research stake <span class="label-note">$</span><input id="price-stake" name="stake" type="number" min="0" step="0.01" value="10" required></label></div><div class="price-actions"><button class="primary-button" type="submit">Evaluate this price <span>↗</span></button><button id="fetch-quote" class="secondary-button" type="button" disabled>Fetch quote</button></div><p id="fetch-status" class="fetch-status" role="status"></p></form>
+          <form id="price-form"><label>Matchup<select id="price-game" name="game"></select></label><div class="form-row"><label>Market<select id="price-market" name="market"><option value="moneyline">Moneyline</option><option value="spread">Point spread</option><option value="total">Game total</option></select></label><label>Selection<select id="price-side" name="side"><option value="home">Home</option><option value="away">Away</option></select></label></div><div class="form-row"><label>Line <span class="label-note">selected team / total</span><input id="price-line" name="line" type="number" step="any" placeholder="Not needed for ML" disabled></label><label>Odds format<select id="price-format" name="format"><option value="decimal">Decimal</option><option value="american">American</option></select></label><label>Book odds<input id="price-odds" name="odds" type="number" step="any" placeholder="e.g. 1.91" required></label></div><div class="form-row"><label>Manual sportsbook<select id="price-book" name="book"><option value="Unspecified">Unspecified</option><option value="Bet365">Bet365</option><option value="Bet365 BC">Bet365 BC</option><option value="DraftKings">DraftKings</option><option value="Other">Other</option></select></label><label>Quote captured at<input id="price-captured" name="captured" type="datetime-local" step="any" required></label><label>Research stake <span class="label-note">$</span><input id="price-stake" name="stake" type="number" min="0" step="0.01" value="10" required></label></div><div class="price-actions"><button class="primary-button" type="submit">Evaluate this price <span>↗</span></button><button id="fetch-quote" class="secondary-button" type="button" disabled>Fetch DraftKings quote</button></div><p id="fetch-status" class="fetch-status" role="status"></p></form>
           <div id="price-result" class="result-placeholder" aria-live="polite">Fetch or enter a quote to see break-even, refund chance and expected net.</div><button id="add-leg" class="secondary-button" type="button" disabled>＋ Add to research parlay</button><a id="price-ticket" class="quiet-button" hidden>Open ticket in Strategy Lab</a><p class="microcopy">Check the sportsbook for the current line, price and settlement rules.</p>
         </section>
         <section id="parlay-lab" class="panel parlay-panel"><div class="panel-heading"><div><div class="eyebrow">UNDERSTAND THE COMPOUND RISK</div><h2>Parlay Builder</h2><p>Moneyline and spread legs from different games.</p></div><span class="section-icon">⌘</span></div><div id="parlay-legs" class="parlay-legs"><div class="empty-slip"><div class="slip-art"><span></span><span></span><span></span></div><h3>No legs added yet.</h3><p>Evaluate a price, then add it here.<br>Combine at least two games to explore the tradeoff.</p></div></div><p id="parlay-message" class="parlay-message" role="status"></p><div class="parlay-stake"><label>Parlay research stake ($)<input id="parlay-stake" type="number" min="0" step="1" value="10"></label></div><div id="parlay-result" aria-live="polite"></div><div class="parlay-caveat"><span>ⓘ</span><p>Cross-game independence is an assumption. Same-game combinations are blocked. Pushes reduce the payout. Sportsbook rules and offered parlay prices can differ.</p></div></section>

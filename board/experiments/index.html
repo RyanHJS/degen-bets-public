@@ -3,8 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notebooks | Degen Bets</title>
-<style>body{max-width:780px;margin:40px auto;padding:0 24px;font:17px/1.6 system-ui;color:#18231e;background:#f6f4ed}a{color:#145c42}article{padding:12px 0;border-top:1px solid #bcc8bf}h2{margin-bottom:0}</style>
-<nav><a href="../index.html">Game board</a> · <a href="../history.html">Final scores</a></nav>
+<style>body{max-width:780px;margin:40px auto;padding:0 24px;font:17px/1.6 system-ui;;}a{}article{padding:12px 0;border-top:1px solid var(--border)}h2{margin-bottom:0}</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.mjs"></script>
+<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/documents.css">
+<body class="document">
+<header class="lab-nav">
+  <a class="lab-brand" href="../index.html">Degen Bets</a>
+  <nav aria-label="Main navigation">
+    <a href="../index.html">Game Board</a>
+    <a href="../strategy.html">Strategy Lab</a>
+    <a href="../history.html">Final Scores</a>
+    <a href="../experiments/index.html">Notebooks</a>
+  </nav>
+  <button id="theme-toggle" type="button">Light mode</button>
+</header>
+<main>
+
 <h1>Basketball notebooks</h1>
 <p>Read a saved preview, run the cells in Binder, or download a notebook. Use the <a href="degen-bets-notebooks.zip" download>notebook bundle</a> for exercises that read saved data or run Node locally.</p>
 <article>
@@ -37,4 +53,6 @@
 <p>Read final scores and use the website’s refresh endpoint from Jupyter.</p>
 <p><a href="results_and_refresh.html">Preview</a> · <a href="https://mybinder.org/v2/gh/RyanHJS/degen-bets-public/main?urlpath=lab/tree/board/experiments/results_and_refresh.ipynb">Run in Binder</a> · <a href="results_and_refresh.ipynb" download>Download notebook</a></p>
 </article>
+</main>
+</body>
 </html>

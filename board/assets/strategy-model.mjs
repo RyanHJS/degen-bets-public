@@ -2,6 +2,8 @@ import {evaluateBet} from './risk.mjs';
 
 const DRAW_COUNT = 5000;
 const cents = dollars => Math.round(dollars * 100);
+const ticketReturnCents = (ticket, stake, priceFor) =>
+  Math.round(stake * ticket.reduce((product, leg) => product * priceFor(leg), 1));
 
 function candidatesFor(game, market) {
   return ['home', 'away'].flatMap(side => {
@@ -29,15 +31,10 @@ function compareLegs(a, b) {
 function summarize(scenario, outcomes, rows, stake, budget) {
   const staked = stake * scenario.tickets.length;
   const example = {payoutCents: 0, tickets: []};
-  let totalPayoutCents = 0;
-  let profitableDraws = 0;
-  let flatDraws = 0;
-  let losingDraws = 0;
   const distribution = Array.from({length: DRAW_COUNT}, (_, row) => {
     let payout = 0;
     for (const ticket of scenario.tickets) {
-      const multiplier = ticket.reduce((product, leg) => product * outcomes.get(leg)[row], 1);
-      const payoutCents = Math.round(stake * multiplier);
+      const payoutCents = ticketReturnCents(ticket, stake, leg => outcomes.get(leg)[row]);
       payout += payoutCents;
       if (row === 0) {
         const legs = ticket.map(leg => {
@@ -48,16 +45,36 @@ function summarize(scenario, outcomes, rows, stake, budget) {
       }
     }
     if (row === 0) example.payoutCents = payout;
-    totalPayoutCents += payout;
-    if (payout < staked) losingDraws++;
-    else if (payout > staked) profitableDraws++;
-    else flatDraws++;
     return payout - staked;
   }).sort((a, b) => a - b);
-  const net = (totalPayoutCents - staked * DRAW_COUNT) / DRAW_COUNT / 100;
+  const drawsAtLeast = netCents => {
+    const firstMatch = distribution.findIndex(net => net >= netCents);
+    return firstMatch === -1 ? 0 : DRAW_COUNT - firstMatch;
+  };
+  const profitableDraws = drawsAtLeast(1);
+  const nonLosingDraws = drawsAtLeast(0);
+  const flatDraws = nonLosingDraws - profitableDraws;
+  const losingDraws = DRAW_COUNT - nonLosingDraws;
+  const totalNetCents = distribution.reduce((sum, value) => sum + value, 0);
+  const totalPayoutCents = totalNetCents + staked * DRAW_COUNT;
+  const net = totalNetCents / DRAW_COUNT / 100;
+  const profitThresholds = staked ? [25, 50, 100].map(percent => {
+    const netCents = Math.ceil(staked * percent / 100);
+    return {percent, netCents, draws: drawsAtLeast(netCents)};
+  }) : [];
+  const bestNetCents = distribution.at(-1);
+  const best = {netCents: bestNetCents, draws: drawsAtLeast(bestNetCents)};
+  const fullWinTickets = scenario.tickets.map(ticket => ({
+    stakeCents: stake, returnCents: ticketReturnCents(ticket, stake, leg => leg.decimal),
+  }));
+  const fullWin = {
+    tickets: fullWinTickets,
+    netCents: fullWinTickets.reduce((sum, ticket) => sum + ticket.returnCents, 0) - staked,
+  };
   const tailSize = DRAW_COUNT / 20;
   const per100 = draws => draws / DRAW_COUNT * 100;
   return {...scenario, drawCount: DRAW_COUNT, totalPayoutCents, profitableDraws, flatDraws, losingDraws, example,
+    profitThresholds, best, fullWin,
     staked: staked / 100, idle: (budget - staked) / 100, net,
     payout: totalPayoutCents / DRAW_COUNT / 100, profitable: per100(profitableDraws),
     flat: per100(flatDraws), losing: per100(losingDraws),

@@ -2,15 +2,6 @@ import {boardData} from './public-data.mjs';
 import {fetchQuote} from './quote.mjs';
 import {decimalOdds,evaluateBet,evaluateParlay} from './risk.mjs';
 const $ = selector => document.querySelector(selector);
-const themeToggle = $('#theme-toggle');
-const root = document.documentElement;
-themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
-themeToggle.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  root.dataset.theme = theme;
-  themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
-  try { localStorage.setItem('board-theme', theme); } catch {}
-});
 const priceForm = $('#price-form');
 const stakeInput = $('#price-stake');
 const readStake = () => stakeInput.validity.valid ? stakeInput.valueAsNumber : null;
@@ -371,20 +362,72 @@ $('#refresh-draftkings').addEventListener('click', async () => {
     render();
   }
 });
+function injurySource(label, url) {
+  return /^https:\/\//i.test(url ?? '')
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+    : label;
+}
+
 function renderInjuryStatus() {
-  const {date}=state;
-  const cached=state.injuries.get(date);
-  const pending=state.injuryRequests.has(date);
-  $('#refresh-injuries').disabled=pending || !slateGames(date).length;
-  let message='Refresh ESPN matchup injury reports. The experimental rotation model uses its saved inputs.';
-  const capture=cached?.games?.[state.gameId];
-  if (capture) message=`ESPN injuries captured ${stamp(capture.capturedAt)}. The rotation model uses its saved inputs.`;
-  if (state.injuryErrors.has(date)) message=`Injury refresh unavailable. ${capture ? 'Showing the last captured report.' : 'Showing saved rotation inputs.'}`;
-  $('#injury-status').textContent=pending ? 'Refreshing NBA injuries…' : message;
-  const reports=$('#live-injuries');
-  reports.hidden=!capture;
-  reports.innerHTML=capture ? capture.teams.map(({team, players}) =>
-    `<li><strong>${esc(team)}</strong> · ${players.map(player => `${esc(player.name)} (${esc(player.status)}, ${esc(stamp(player.reportedAt))})`).join(', ')}</li>`).join('') : '';
+  const {date} = state;
+  const game = currentGame();
+  const matchups = slateGames(date).length;
+  const pending = state.injuryRequests.has(date);
+  const failed = state.injuryErrors.has(date);
+  const cached = state.injuries.get(date);
+  const capture = cached?.games?.[game?.id];
+  const saved = v2For(game);
+  const applied = Array.isArray(cached?.v2) && cached.v2.includes(saved);
+  const evidence = state.v2?.evidence;
+  const officialUrl = applied ? (cached.source?.url ?? cached.source) : evidence?.officialReportSource;
+  const officialTime = applied ? (cached.source?.reportedAt ?? cached.asOf) : evidence?.officialReportTime;
+  const teams = game ? ['away', 'home'].map(side => ({
+    team: game[side],
+    coverage: saved?.teams[side].coverage,
+    espn: capture?.teams.find(report => report.team === game[side].code),
+  })) : [];
+  const submitted = teams.filter(({coverage}) => coverage?.officialReport === 'submitted').length;
+  const reportStatus = !teams.length || !saved ? 'Official coverage unavailable'
+    : submitted === 2 ? 'Both official reports submitted' : 'Official reports incomplete';
+
+  const partial = Number.isInteger(cached?.updated) && cached.updated < matchups;
+  const refreshStatus = partial ? `ESPN updated ${cached.updated} of ${matchups} matchups` : 'ESPN refresh saved';
+  $('#refresh-injuries').disabled = pending || !matchups;
+  const status = $('#injury-status');
+  const complete = submitted === 2 && !partial;
+  status.dataset.state = pending ? 'pending' : failed ? 'failed' : complete ? 'complete' : 'incomplete';
+  status.dataset.icon = pending ? '…' : failed || !complete ? '!' : '✓';
+  status.textContent = pending ? 'Checking ESPN matchup updates…'
+    : failed ? `Refresh failed. ${capture ? 'Showing the last ESPN capture.' : 'Showing saved rotation inputs.'}`
+    : cached?.capturedAt ? `${refreshStatus} · ${reportStatus}` : reportStatus;
+  const model = applied ? 'The rotation forecast uses the updated snapshot.' : 'The rotation forecast uses its saved inputs.';
+  $('#injury-model').textContent = `${game ? `${game.away.code} at ${game.home.code} · ` : ''}${model}`;
+
+  $('#injury-coverage').innerHTML = teams.map(({team, coverage, espn}) => {
+    const official = coverage?.officialReport === 'submitted';
+    const label = official ? 'Official report submitted'
+      : coverage ? 'Official report missing or unavailable' : 'Official coverage unavailable';
+    const conflicts = coverage?.conflicts?.length ?? 0;
+    return `<li><strong>${esc(team.code)} <span>${esc(team.name)}</span></strong>
+      <span class="injury-team-state" data-coverage="${official ? 'complete' : 'incomplete'}">${official ? '✓' : '!'} ${label}</span>
+      ${cached?.capturedAt ? `<span>${espn ? 'ESPN player updates available' : 'No ESPN updates captured for this team'}</span>` : ''}
+      ${conflicts ? `<span>${conflicts} source ${conflicts === 1 ? 'disagreement' : 'disagreements'} in rotation inputs</span>` : ''}
+    </li>`;
+  }).join('');
+
+  const reports = $('#injury-detail');
+  reports.hidden = !officialUrl && !cached?.capturedAt;
+  $('#live-injuries').innerHTML = `
+    ${officialUrl ? `<p>${injurySource('Official NBA injury report', officialUrl)} · ${esc(stamp(officialTime))}</p>` : ''}
+    ${cached?.capturedAt ? `<p>Last successful ESPN slate refresh · ${esc(stamp(cached.capturedAt))}
+      ${Number.isInteger(cached.updated) ? ` · ${cached.updated} of ${matchups} matchups updated` : ''}</p>` : ''}
+    ${capture ? `<p>${injurySource('ESPN matchup capture', capture.source)} · ${esc(stamp(capture.capturedAt))}</p>
+      <ul>${capture.teams.flatMap(({team, players}) => players.map(player =>
+        `<li><strong>${esc(team)} · ${esc(player.name)}</strong> · ${esc(player.status)} · ${esc(stamp(player.reportedAt))}</li>`
+      )).join('')}</ul>` : ''}
+    ${teams.flatMap(({team, coverage}) => coverage?.conflicts?.map(conflict =>
+      `<p>${esc(team.code)} · ${esc(conflict.player)} · official ${esc(conflict.official)} · ESPN ${esc(conflict.espn)} · ${esc(conflict.selected)} used</p>`
+    ) ?? []).join('')}`;
 }
 
 $('#refresh-injuries').addEventListener('click', async () => {
@@ -533,7 +576,7 @@ function readPriceQuote() {
   const market = $('#price-market').value;
   const lineInput = $('#price-line');
   if (market !== 'moneyline' && lineInput.value === '') throw new Error('Enter the matching line.');
-  const origin = fetchedQuote ?? {book: 'Bet365', capturedAt: $('#price-captured').value};
+  const origin = fetchedQuote ?? {book: $('#price-book').value, capturedAt: $('#price-captured').value};
   return {
     ...origin,
     gameId: state.gameId,
@@ -666,10 +709,14 @@ function resetQuoteFetch() {
 }
 
 function invalidatePrice(event) {
-  if (fetchedQuote && (!event || ['price-game', 'price-market', 'price-side'].includes(event.target.id))) {
-    $('#price-odds').value = '';
-    $('#price-line').value = '';
-    $('#price-captured').value = '';
+  if (fetchedQuote) {
+    const edited = event?.target.id;
+    if (!edited || ['price-game', 'price-market', 'price-side'].includes(edited)) {
+      $('#price-odds').value = '';
+      $('#price-line').value = '';
+    }
+    if (edited !== 'price-captured') $('#price-captured').value = '';
+    if (edited !== 'price-book') $('#price-book').selectedIndex = 0;
   }
   clearQuote();
   resetQuoteFetch();
@@ -740,9 +787,10 @@ priceForm.addEventListener('submit',event=>{
 priceTicket.addEventListener('click',()=>{
   const quote=state.quote;
   if (!quote || quote.market==='total' || priceTicket.hidden) return;
-  const {gameId,side,market,decimal,stake}=quote;
+  const {gameId,side,market,decimal,stake,book,capturedAt,updatedAt}=quote;
   saveSession('degen-price-ticket',{
     date:state.date, version:state.version, gameId, side, market, line:quote.line ?? 0, decimal, stake,
+    book, capturedAt, updatedAt, source:quote.source || 'Manual price',
   });
 });
 priceForm.addEventListener('input',event=>{
