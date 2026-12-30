@@ -1,0 +1,57 @@
+.lab-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px clamp(16px, 4vw, 42px);
+  border-bottom: 1px solid var(--border, #363c37);
+  background: var(--panel, #181b1a);
+  color: var(--text, inherit);
+  font-size: 16px;
+}
+
+.lab-nav .lab-brand {
+  color: inherit;
+  font-size: 1.125em;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.lab-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.lab-nav nav a, .lab-nav #theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab-nav nav a:is(:hover, [aria-current=page]) {
+  background: var(--panel-hi, #303831);
+  color: var(--lime, inherit);
+}
+
+.lab-nav #theme-toggle {
+  justify-self: end;
+  border: 1px solid var(--border, #363c37);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab-nav :is(a, button):focus-visible {
+  outline: 2px solid var(--lime, currentColor);
+  outline-offset: 2px;
+}
+
+@media (max-width: 880px) {
+  .lab-nav { grid-template-columns: minmax(0, 1fr) auto; }
+  .lab-nav nav { grid-area: 2 / 1 / 3 / -1; }
+}

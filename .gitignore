@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+/board/data/*
+!/board/data/index.html
+/snapshot*/
+/raw/
+*.log
+
+/node_modules/

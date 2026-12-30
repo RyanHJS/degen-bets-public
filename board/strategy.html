@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper strategy lab · NBA game board</title>
+  <link rel="stylesheet" href="assets/style.css?v=readable-1">
+  <link rel="stylesheet" href="assets/nav.css?v=readable-1">
+  <link rel="stylesheet" href="assets/strategy.css?v=20261230-simulation">
+  <script>
+    try {
+      if (localStorage.getItem('board-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <script type="module" src="assets/strategy-simulation.mjs"></script>
+</head>
+<body class="strategy">
+  <a class="skip" href="#main">Skip to strategy lab</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="./#main">Degen Bets</a>
+    <nav aria-label="Main navigation">
+      <a href="./#main">Game board</a>
+      <a href="./#shortlist">Market Watch</a>
+      <a href="./#price-lab">Price Lab</a>
+      <a href="./#parlay-lab">Parlay Builder</a>
+      <a href="strategy.html" aria-current="page">Strategy Lab</a>
+      <a href="./#experiments">Experiments</a>
+    </nav>
+    <button id="theme-toggle" class="quiet-button" type="button" aria-pressed="false">Light mode</button>
+  </header>
+  <main id="main">
+    <h1>Paper strategy lab</h1>
+    <p class="strategy-intro">Compare single bets and parlays across 5,000 simulations of the same slate. Built-in tickets cost one unit. A Price Lab ticket uses its imported stake. Budget left over stays idle.</p>
+    <p><strong>No reliable betting recommendation.</strong> The ranking reflects your forecast, prices and ranking rule. The simulations estimate outcomes under those assumptions. They do not measure how often the model will be right in real games.</p>
+    <form id="controls" class="panel strategy-controls" aria-label="Simulation settings">
+      <label>Slate date<select id="date" disabled></select></label>
+      <label>Forecast<select id="version"><option value="v1">V1 frozen</option><option value="v2">V2 experimental</option><option value="v3">V3 market blend</option></select></label>
+      <label>Unit ($)<input id="unit" type="number" min="0.01" max="1000000" step="0.01" value="10" required></label>
+      <label>Daily budget ($)<input id="budget" type="number" min="0" max="1000000" step="0.01" value="50" required></label>
+      <label>Rank by<select id="objective"></select></label>
+    </form>
+    <section id="market-controls" class="panel strategy-market" aria-label="V3 market settings" hidden>
+      <label for="market-weight">Market influence</label>
+      <input id="market-weight" type="range" min="0" max="100" step="1" value="25" form="controls" aria-describedby="market-explanation">
+      <output id="market-weight-value" for="market-weight">25%</output>
+      <label>DraftKings lines<select id="market-source"><option value="saved">Saved snapshot</option><option value="refreshed">Refreshed quotes</option></select></label>
+      <p id="market-explanation">V3 adjusts the V2 scores to remove the original market blend, then moves them toward the score implied by the sportsbook spread and total. At 25%, the market supplies one quarter of the new score estimate. At 0%, V3 uses the adjusted model estimate alone. The slider controls the blend. Confidence in actual games requires checking forecasts against later results.</p>
+      <div id="market-sources" role="status"></div>
+    </section>
+    <div class="strategy-prices">
+      <button id="refresh" class="secondary-button" type="button" disabled>Refresh slate prices</button>
+      <p id="price-status" role="status"></p>
+    </div>
+    <section id="imported-ticket" class="panel strategy-import" aria-labelledby="ticket-heading" hidden>
+      <h2 id="ticket-heading">Price Lab ticket</h2>
+      <p id="ticket-summary"></p>
+    </section>
+    <p id="injury-source" hidden></p>
+    <button id="run-simulation" class="secondary-button strategy-run" type="submit" form="controls" disabled>Run simulation</button>
+    <p id="status" role="status">Loading local forecasts…</p>
+    <section id="results" hidden aria-labelledby="comparison-heading">
+      <div class="strategy-lead panel" role="status">
+        <span>Best simulated choice for this ranking</span>
+        <h2 id="leader"></h2>
+        <p id="criterion"></p>
+        <p id="leader-risk"></p>
+        <p id="active" hidden></p>
+      </div>
+      <p class="strategy-note"><strong>480-game historical replay.</strong> Stat Desk picked 315 actual winners in 480 completed games. At $10 per pick, the replay lost $242.79 on $4,800 staked using archived DraftKings closing prices from ESPN. Prices at pick time are unknown. The comparisons below simulate one slate with different ticket rules and prices, so their average net is on a different scale from that replay’s total loss.</p>
+      <h2 id="comparison-heading">Slate comparison</h2>
+      <p class="strategy-note">Each draw represents one simulated day. A day is profitable when payout exceeds stake, flat when they match, and losing when payout is lower.</p>
+      <div class="strategy-key" aria-hidden="true"><span>Profitable</span><span>Flat</span><span>Losing</span></div>
+      <div id="scenarios" class="strategy-grid"></div>
+      <details id="coverage" class="panel strategy-coverage">
+        <summary id="coverage-label"></summary>
+        <ul id="issues"></ul>
+      </details>
+    </section>
+    <section class="strategy-method" aria-labelledby="method-heading">
+      <h2 id="method-heading">How to read these estimates</h2>
+      <p>Each game contributes 5,000 paired home and away scores. Rows are shuffled separately for each game to model cross-game independence. Every ticket uses the same row for a given game in a given slate draw. A push refunds a single or voids that parlay leg. A losing leg settles the parlay at zero.</p>
+      <p>Parlay payouts multiply individual decimal prices, but any losing leg can cost the whole ticket. The 5th-percentile net marks the cutoff for the worst 250 draws. Upside averages the best 250 draws. Forecast error, lineup changes, price movement and correlations across games can change real results.</p>
+    </section>
+  </main>
+</body>
+</html>

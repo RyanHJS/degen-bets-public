@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101212">
+  <meta name="description" content="An NBA forecast lab. Explore score simulations, compare a quoted price, and understand the uncertainty.">
+  <title>Degen Bets — NBA forecast lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c7f46b'/%3E%3Cpath d='M18 16h13c22 0 22 32 0 32H18zm10 9v14h4c9 0 9-14 0-14z' fill='%23101212'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem('board-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=readable-1">
+  <link rel="stylesheet" href="assets/nav.css?v=readable-1">
+</head>
+<body class="forecast-board">
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="#main">Degen Bets</a>
+    <nav aria-label="Main navigation">
+      <a href="#main" aria-current="page">Game board</a>
+      <a href="#shortlist">Market Watch</a>
+      <a href="#price-lab">Price Lab</a>
+      <a href="#parlay-lab">Parlay Builder</a>
+      <a id="strategy-link" href="strategy.html?date=2026-12-30&amp;version=v1">Strategy Lab</a>
+      <a href="#experiments">Experiments</a>
+      <a href="history.html">Results</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false">Light mode</button>
+  </header>
+    <main id="main">
+      <div class="page-heading"><h1>NBA forecast board</h1></div>
+      <noscript><p class="notice">This dashboard needs JavaScript. Use the <a href="data/">saved forecast report</a> and <a href="experiments/index.html">notebook library</a> without it.</p></noscript>
+      <div id="data-error" class="notice error" role="alert" hidden></div>
+      <div class="section-toolbar">
+        <div class="date-tabs" role="group" aria-label="Game date"><button class="selected" data-date="2026-12-30">Dec 30 <span>WED</span></button><button data-date="2026-12-31">Dec 31 <span>THU</span></button></div>
+        <div class="version-tabs" role="group" aria-label="Forecast version"><button data-version="v1" class="selected">V1 frozen</button><button data-version="v2">V2 experimental</button><button data-version="v3">V3 market blend</button></div>
+      </div>
+      <p id="version-description" class="version-description">V1 uses historical scores with 25% market weight when the saved spread and total are available.</p>
+      <div class="injury-controls">
+        <button id="refresh-injuries" class="secondary-button" type="button" disabled>Refresh NBA injuries</button>
+        <p id="injury-status" role="status">Refresh ESPN matchup injury reports.</p>
+        <ul id="live-injuries" hidden></ul>
+      </div>
+      <section id="v3-controls" aria-label="V3 market settings" hidden>
+        <div class="market-controls">
+          <label for="market-weight">Market weight <output id="weight-value" for="market-weight">25%</output>
+            <input id="market-weight" type="range" min="0" max="100" step="1" value="25">
+          </label>
+          <label>DraftKings lines<select id="market-source"><option value="saved">Saved snapshot</option><option value="refreshed">Refreshed quotes</option></select></label>
+          <button id="refresh-draftkings" class="secondary-button" type="button">Refresh DraftKings</button>
+        </div>
+        <p id="draftkings-status" role="status"></p>
+      </section>
+      <div class="board-grid" id="slate">
+        <section class="slate-panel panel" aria-labelledby="slate-title"><div class="panel-heading"><div><h2 id="slate-title">The slate</h2><p id="date-label">Wednesday, December 30</p></div></div><div id="game-list" class="game-list" aria-live="polite"><div class="loading-state"><span class="loading-ring"></span> Reading the saved slate…</div></div><div class="panel-foot">Times in America/Vancouver <span>Select a matchup</span></div></section>
+        <section class="matchup-panel panel" aria-labelledby="matchup-title"><div class="panel-heading"><h2 id="matchup-title">Choose your matchup</h2></div><div id="matchup-content"><div class="empty-state">Choose a game to see the range of outcomes.</div></div></section>
+      </div>
+      <section id="decision-summary" class="decision-summary" aria-live="polite"><div><h2>Compare the forecast with the price.</h2><p>Loading the saved forecast.</p></div></section>
+      <section id="shortlist" class="panel shortlist-panel">
+        <div class="panel-heading"><div><h2>Market Watch</h2><p>Compare the simulated win rate with the rate each price needs. Both rates exclude refunded bets.</p></div></div>
+        <div id="shortlist-body" role="region" aria-label="Market watch quotes"><p>Comparisons will appear after the snapshot loads.</p></div>
+        <div class="panel-foot">V1 can use sportsbook lines as model inputs. <a href="#methodology">Know the limitations ↗</a></div>
+      </section>
+      <div class="lab-grid">
+        <section id="price-lab" class="panel price-panel"><div class="panel-heading"><div><div class="eyebrow">CHECK A SPORTSBOOK PRICE</div><h2>Price Lab</h2><p>Fetch a quote for this selection or enter a Bet365 price manually.</p></div><span class="section-icon">⇄</span></div>
+          <section class="saved-stake" aria-labelledby="saved-stake-title"><h3 id="saved-stake-title">Saved moneyline example</h3><div id="saved-stake-result" aria-live="polite"></div></section>
+          <form id="price-form"><label>Matchup<select id="price-game" name="game"></select></label><div class="form-row"><label>Market<select id="price-market" name="market"><option value="moneyline">Moneyline</option><option value="spread">Point spread</option><option value="total">Game total</option></select></label><label>Selection<select id="price-side" name="side"><option value="home">Home</option><option value="away">Away</option></select></label></div><div class="form-row"><label>Line <span class="label-note">selected team / total</span><input id="price-line" name="line" type="number" step="any" placeholder="Not needed for ML" disabled></label><label>Odds format<select id="price-format" name="format"><option value="decimal">Decimal</option><option value="american">American</option></select></label><label>Book odds<input id="price-odds" name="odds" type="number" step="any" placeholder="e.g. 1.91" required></label></div><div class="form-row"><label>Quote captured at<input id="price-captured" name="captured" type="datetime-local" step="any" required></label><label>Research stake <span class="label-note">$</span><input id="price-stake" name="stake" type="number" min="0" step="0.01" value="10" required></label></div><div class="price-actions"><button class="primary-button" type="submit">Evaluate this price <span>↗</span></button><button id="fetch-quote" class="secondary-button" type="button" disabled>Fetch quote</button></div><p id="fetch-status" class="fetch-status" role="status"></p></form>
+          <div id="price-result" class="result-placeholder" aria-live="polite">Fetch or enter a quote to see break-even, refund chance and expected net.</div><button id="add-leg" class="secondary-button" type="button" disabled>＋ Add to research parlay</button><a id="price-ticket" class="quiet-button" hidden>Open ticket in Strategy Lab</a><p class="microcopy">Check the sportsbook for the current line, price and settlement rules.</p>
+        </section>
+        <section id="parlay-lab" class="panel parlay-panel"><div class="panel-heading"><div><div class="eyebrow">UNDERSTAND THE COMPOUND RISK</div><h2>Parlay Builder</h2><p>Moneyline and spread legs from different games.</p></div><span class="section-icon">⌘</span></div><div id="parlay-legs" class="parlay-legs"><div class="empty-slip"><div class="slip-art"><span></span><span></span><span></span></div><h3>No legs added yet.</h3><p>Evaluate a price, then add it here.<br>Combine at least two games to explore the tradeoff.</p></div></div><p id="parlay-message" class="parlay-message" role="status"></p><div class="parlay-stake"><label>Parlay research stake ($)<input id="parlay-stake" type="number" min="0" step="1" value="10"></label></div><div id="parlay-result" aria-live="polite"></div><div class="parlay-caveat"><span>ⓘ</span><p>Cross-game independence is an assumption. Same-game combinations are blocked. Pushes reduce the payout. Sportsbook rules and offered parlay prices can differ.</p></div></section>
+      </div>
+      <section id="experiments" class="panel real-v2-panel"><div class="panel-heading"><div><div class="eyebrow">REAL INPUTS · EXPERIMENTAL ADJUSTMENT</div><h2>Rotation & rest lab</h2><p>Observed recent minutes, current status and modeled expected rotations. V1 stays frozen.</p></div><a class="quiet-button" href="https://mybinder.org/v2/gh/RyanHJS/degen-bets-public/main?urlpath=lab/tree/board/experiments/model_walkthrough.ipynb" target="_blank" rel="noopener">Run / edit real game ↗</a></div><div id="lineup-warning" class="lineup-warning" role="status">Loading V2 coverage.</div><div id="rotation-tables"></div><div class="notebook-links"><h3>Open the calculations</h3><p>Run/edit opens the local Jupyter session. Saved previews and downloads work without it. Teaching lessons use fictional examples.</p><div><a href="https://mybinder.org/v2/gh/RyanHJS/degen-bets-public/main?urlpath=lab/tree/board/experiments/model_walkthrough.ipynb" target="_blank" rel="noopener">Real-game lab · Run / edit ↗</a><a href="experiments/model_walkthrough.html">Real-game preview ↗</a><a href="https://mybinder.org/v2/gh/RyanHJS/degen-bets-public/main?urlpath=lab/tree/board/experiments/pricing_and_risk.ipynb" target="_blank" rel="noopener">Pricing & parlay · Run / edit ↗</a><a href="experiments/pricing_and_risk.html">Pricing preview ↗</a><a href="https://mybinder.org/v2/gh/RyanHJS/degen-bets-public/main?urlpath=lab/tree/board/assets/rotation_rest.ipynb" target="_blank" rel="noopener">Rotation lesson · Run / edit ↗</a><a href="assets/rotation_rest.ipynb" download>Download rotation notebook ↓</a><a href="experiments/index.html">All notebook previews & downloads ↗</a></div></div></section>
+      <section id="methodology" class="methodology"><div><div class="eyebrow">BUILT TO BE QUESTIONED</div><h2>5,000 simulations. Still one uncertain game.</h2></div><div><p id="methodology-copy">This local board uses pregame observations, a frozen score baseline and paired historical residuals. A simulation estimates outcomes conditional on its assumptions; it does not establish calibration.</p><p id="source-copy">Source and capture details will appear with the data.</p><details><summary>What these numbers can’t tell you</summary><p>No forecast is a guaranteed result. Injuries, lineup decisions and distribution shifts can invalidate estimates. Monte Carlo variation is only one part of uncertainty. A market input creates dependence on that market. An edge needs later calibration and fresh, matching prices before it can support a decision. Missing data is a reason to pass.</p></details></div></section>
+      <div class="quick-links"><a href="reports/agreement.html">Offline matchup report ↗</a><a id="report-link" href="data/">Saved forecast replay ↗</a><a href="experiments/index.html">Runnable notebooks ↗</a><a href="assets/rotation_rest.html">Rotation lesson ↗</a></div>
+      <footer><a class="footer-brand" href="#main">degen<span>bets</span> <small>THE FORECAST LAB</small></a><span>NBA forecast research.</span><a href="experiments/index.html">Keep learning ↗</a></footer>
+    </main>
+  <script type="module" src="assets/board-workflow.mjs"></script>
+</body>
+</html>

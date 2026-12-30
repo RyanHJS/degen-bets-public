@@ -1,0 +1,11 @@
+name: degen-bets
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - nodejs=22
+  - jupyterlab=4
+  - numpy=1.25
+  - pandas=2.0
+  - matplotlib=3.8
+  - nbconvert=7
