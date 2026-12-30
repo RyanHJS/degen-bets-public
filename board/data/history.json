@@ -1,0 +1,92 @@
+[
+  {
+    "id": "401910211",
+    "date": "2026-12-29",
+    "home": "ATL",
+    "away": "CHI",
+    "homeScore": 112,
+    "awayScore": 111,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910212",
+    "date": "2026-12-29",
+    "home": "CHA",
+    "away": "ORL",
+    "homeScore": 102,
+    "awayScore": 79,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910213",
+    "date": "2026-12-29",
+    "home": "IND",
+    "away": "LAC",
+    "homeScore": 120,
+    "awayScore": 118,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910214",
+    "date": "2026-12-29",
+    "home": "DAL",
+    "away": "MIA",
+    "homeScore": 115,
+    "awayScore": 99,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910215",
+    "date": "2026-12-29",
+    "home": "MEM",
+    "away": "SAS",
+    "homeScore": 104,
+    "awayScore": 123,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910216",
+    "date": "2026-12-29",
+    "home": "OKC",
+    "away": "MIL",
+    "homeScore": 116,
+    "awayScore": 104,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910217",
+    "date": "2026-12-29",
+    "home": "POR",
+    "away": "BKN",
+    "homeScore": 132,
+    "awayScore": 118,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910218",
+    "date": "2026-12-29",
+    "home": "SAC",
+    "away": "PHI",
+    "homeScore": 85,
+    "awayScore": 128,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  },
+  {
+    "id": "401910219",
+    "date": "2026-12-29",
+    "home": "LAL",
+    "away": "HOU",
+    "homeScore": 131,
+    "awayScore": 113,
+    "capturedAt": "2026-12-30T18:39:04.139Z",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229"
+  }
+]

@@ -1,0 +1,130 @@
+{
+  "status": "chronological diagnostic; not a prospective untouched holdout",
+  "startDate": "2026-12-16",
+  "note": "Fixed ridge alpha 200, half-life 75 days and 75/25 blend follow earlier study; this date range overlaps the earlier study holdout. No new tuning. Market quotes are saved closing fields without independently verified pretip timestamps. Reliability is descriptive and small bins are uncertain.",
+  "markets": {
+    "history_only": {
+      "count": 108,
+      "brier": 0.24610831962962962,
+      "reliability": [
+        {
+          "fromProbability": 0,
+          "toProbability": 0.2,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "fromProbability": 0.2,
+          "toProbability": 0.4,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "fromProbability": 0.4,
+          "toProbability": 0.6,
+          "count": 108,
+          "predicted": 0.506224074074074,
+          "observed": 0.5185185185185185
+        },
+        {
+          "fromProbability": 0.6,
+          "toProbability": 0.8,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "fromProbability": 0.8,
+          "toProbability": 1.0,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ]
+    },
+    "market_blend": {
+      "count": 107,
+      "brier": 0.23125375177570093,
+      "reliability": [
+        {
+          "fromProbability": 0,
+          "toProbability": 0.2,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "fromProbability": 0.2,
+          "toProbability": 0.4,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "fromProbability": 0.4,
+          "toProbability": 0.6,
+          "count": 99,
+          "predicted": 0.5007777777777778,
+          "observed": 0.494949494949495
+        },
+        {
+          "fromProbability": 0.6,
+          "toProbability": 0.8,
+          "count": 8,
+          "predicted": 0.622525,
+          "observed": 0.75
+        },
+        {
+          "fromProbability": 0.8,
+          "toProbability": 1.0,
+          "count": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ]
+    },
+    "market_only": {
+      "count": 107,
+      "brier": 0.2076477712149533,
+      "reliability": [
+        {
+          "fromProbability": 0,
+          "toProbability": 0.2,
+          "count": 5,
+          "predicted": 0.18848000000000004,
+          "observed": 0.0
+        },
+        {
+          "fromProbability": 0.2,
+          "toProbability": 0.4,
+          "count": 31,
+          "predicted": 0.30787096774193545,
+          "observed": 0.25806451612903225
+        },
+        {
+          "fromProbability": 0.4,
+          "toProbability": 0.6,
+          "count": 30,
+          "predicted": 0.5229733333333333,
+          "observed": 0.5666666666666667
+        },
+        {
+          "fromProbability": 0.6,
+          "toProbability": 0.8,
+          "count": 27,
+          "predicted": 0.7070814814814815,
+          "observed": 0.6666666666666666
+        },
+        {
+          "fromProbability": 0.8,
+          "toProbability": 1.0,
+          "count": 14,
+          "predicted": 0.8402571428571427,
+          "observed": 0.8571428571428571
+        }
+      ]
+    }
+  }
+}
