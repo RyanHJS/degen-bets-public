@@ -23,3 +23,6 @@
 .paper-pick h3, .paper-pick p { margin: 0; }
 .paper-pick .secondary-button { margin-top: auto; }
 .paper-pick[data-status="match"] strong { color: var(--lime); }
+.picks-comparison { min-width: 0; margin: 0 18px 18px; }
+.picks-comparison th, .picks-comparison td { padding: 8px; }
+.picks-comparison td { white-space: nowrap; }

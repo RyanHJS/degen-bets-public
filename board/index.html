@@ -68,14 +68,40 @@
       </div>
       <section id="decision-summary" class="decision-summary" aria-live="polite"><div><h2>Compare the forecast with the price.</h2><p>Loading the saved forecast.</p></div></section>
       <section id="picks" class="panel shortlist-panel" aria-labelledby="picks-title">
-        <div class="panel-heading"><div><h2 id="picks-title">Picks</h2><p>Paper moneyline singles using the forecast selected above. Pass for real betting. No rule passed historical validation.</p></div><a class="quiet-button" href="experiments/straight-picks.html">View historical experiment ↗</a></div>
+        <div class="panel-heading"><div><h2 id="picks-title">Picks</h2><p>Paper singles for research. No strategy has a validated betting edge.</p></div><a class="quiet-button" href="experiments/straight-picks.html">View historical moneyline experiment ↗</a></div>
         <div class="picks-controls">
           <label for="picks-preset">Research preset</label>
-          <select id="picks-preset"><option value="away">Away favorite</option><option value="back-to-back">Favorite on a back-to-back</option></select>
-          <p>All-Star preset unavailable. It requires complete official reports for each matchup at the historical cutoff. <a href="#injury-heading">Check board injury coverage</a>.</p>
+          <select id="picks-preset"><option value="away">Away favorite</option><option value="back-to-back">Favorite on a back-to-back</option><option value="spread">Spread · 3-point minimum</option></select>
+          <a href="#picks-comparison-title">Compare historical DraftKings results</a>
+          <div id="picks-moneyline-note">
+            <p>The selected Degen Bets forecast is a proxy for the historical experiment’s Stat Desk picks.</p>
+            <p>All-Star preset unavailable. It requires complete official reports for each matchup at the historical cutoff. <a href="#injury-heading">Check board injury coverage</a>.</p>
+          </div>
+          <div id="picks-spread-note" hidden>
+            <p>Spread picks compare the projected home margin with the sportsbook’s implied home margin. The model’s projected loser can still cover. The rule uses the unrounded gap, requires at least 3 points, and passes when model and market agree.</p>
+            <p>The preset uses injury-aware V3 at a fixed 50% market weight with the newest eligible DraftKings capture. Opening a pick applies that model in Price Lab and may clear existing parlay legs if the forecast or quote source changes.</p>
+            <button id="picks-spread-refresh" type="button" class="secondary-button">Refresh DraftKings quotes</button>
+            <p id="picks-spread-status" role="status">Waiting for the saved slate…</p>
+            <p>The historical spread model blended prior team results with saved Stat Desk lines. The 3-point cutoff came from an exploratory grid and still needs an untouched validation sample. The unfiltered 50% blend returned −$86.92 (−1.81% ROI).</p>
+          </div>
         </div>
         <p id="picks-summary" class="picks-summary" role="status">Loading the saved slate…</p>
         <div id="picks-games"></div>
+        <section class="picks-comparison" aria-labelledby="picks-comparison-title">
+          <h3 id="picks-comparison-title">Historical DraftKings comparison</h3>
+          <p>The back-to-back rule qualifies when the forecast winner is also the book favorite and actually played on the previous Eastern calendar date.</p>
+          <p>$10 per bet at archived DraftKings closing prices. The updated Desk back-to-back replay screened 487 games. Validation window · November 30–December 15, 2026. The spread row uses the team-only replay and its window result is exploratory.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="DraftKings strategy results">
+            <table>
+              <thead><tr><th scope="col">Rule</th><th scope="col">Wins / bets</th><th scope="col">Net</th><th scope="col">ROI</th><th scope="col">Validation-window ROI</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Desk away favorite</th><td>124 / 175</td><td>+$35.46</td><td>+2.03%</td><td>+4.74%</td></tr>
+                <tr><th scope="row">Desk favorite on a back-to-back</th><td>46 / 63</td><td>+$63.66</td><td>+10.10%</td><td>−17.98%</td></tr>
+                <tr><th scope="row">Degen 50% blend spread, 3-point minimum</th><td>114 / 198</td><td>+$186.09</td><td>+9.40%</td><td>+40.15%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </section>
       <section id="shortlist" class="panel shortlist-panel">
         <div class="panel-heading"><div><h2>Market Watch</h2><p>Compare the simulated win rate with the rate each price needs. Both rates exclude refunded bets.</p></div></div>

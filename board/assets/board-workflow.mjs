@@ -16,7 +16,11 @@ const versions = {
   v3: 'V3 blends V2’s market-independent scores with the selected DraftKings spread and total. At 0% the center is all V2 independent; at 100% it is all market.',
 };
 const params = new URLSearchParams(location.search);
+const spreadWeight = 0.5;
+const spreadMinimum = 3;
 const dates = [...document.querySelectorAll('[data-date]')].map(button => button.dataset.date);
+const picksPreset = $('#picks-preset');
+if (params.get('preset') === 'spread') picksPreset.value = 'spread';
 const readSession = key => {
   try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; }
 };
@@ -35,6 +39,7 @@ const state = {
   sources: new Map(dates.filter(date => ['saved', 'refreshed'].includes(savedSources?.[date]))
     .map(date => [date, savedSources[date]])),
   refresh: null, refreshStatus: new Map(), v3Models: new Map(),
+  spreadSlates: new Map(),
   injuries: new Map(dates.map(date=>[date, readSession(`degen-injury-${date}`)])),
   injuryRequests: new Set(), injuryErrors: new Set(),
 };
@@ -68,8 +73,8 @@ const oddsFor = (game, version=state.version) => {
 };
 const hasMarket = game => Boolean(oddsFor(game)?.book);
 const hasMarketLines = odds => Number.isFinite(odds?.homeSpread) && Number.isFinite(odds?.total);
-const marketName = game => {
-  if (state.version !== 'v3' || marketSource(game.date) !== 'refreshed') return 'Saved snapshot';
+const marketName = (game, version=state.version) => {
+  if (version !== 'v3' || marketSource(game.date) !== 'refreshed') return 'Saved snapshot';
   return refreshedQuote(game) ? 'Refreshed quote' : 'Saved snapshot (fallback)';
 };
 const v3Unavailable = game => {
@@ -681,34 +686,166 @@ function paperPick(game, preset) {
   return {side, quote, status: 'match', reason: archived ? 'Matches the rule on the saved slate.' : 'Matches the paper rule at the captured price.'};
 }
 
+function spreadPregame(game, now=Date.now()) {
+  return Date.parse(game.tip) > now && (!game.status || game.status === 'STATUS_SCHEDULED');
+}
+
+function spreadQuote(game, now) {
+  const candidates = [
+    state.spreadSlates.get(game.date)?.quotes?.[game.id],
+    state.refreshedOdds[game.id],
+    game.odds,
+  ].filter(odds => odds?.book === 'DraftKings');
+  const eligible = candidates.filter(odds => state.v3?.usableMarketOdds(game, odds, now));
+  const odds = eligible.sort((left, right) => Date.parse(right.fetchedAt) - Date.parse(left.fetchedAt))[0];
+  const expired = candidates.some(quote => {
+    const captured = Date.parse(quote.fetchedAt);
+    return captured <= now && state.v3?.usableMarketOdds(game, quote, captured);
+  });
+  return {odds, expired};
+}
+
+async function refreshSpreadQuotes(force=false) {
+  const date = state.date;
+  const previous = state.spreadSlates.get(date);
+  if (!state.v3 || !slateGames(date).some(game => spreadPregame(game))
+      || previous?.pending || (previous && !force)) return;
+  const request = {pending: true, quotes: previous?.quotes};
+  state.spreadSlates.set(date, request);
+  renderPicks(slateGames(date));
+  try {
+    request.quotes = await state.v3.fetchSlateOdds(slateGames(date));
+  } catch {
+    request.failed = true;
+  } finally {
+    request.pending = false;
+    if (state.date === date && picksPreset.value === 'spread') renderPicks(slateGames(date));
+  }
+}
+
+function paperSpread(game) {
+  const now = Date.now();
+  if (!spreadPregame(game, now)) {
+    return {status: 'unavailable', reason: 'The pregame window has closed.'};
+  }
+  const {odds, expired} = spreadQuote(game, now);
+  if (!odds) {
+    return {status: 'unavailable', reason: expired
+      ? 'The previous DraftKings capture has expired.'
+      : 'No matched pregame DraftKings spread and total.'};
+  }
+  const source = odds === game.odds ? 'Saved snapshot' : 'Refreshed quote';
+  const capture = {odds, source};
+  const model = state.v3.buildV3(game, v2For(game), spreadWeight, odds);
+  if (!Number.isFinite(model?.margin)) {
+    return {status: 'unavailable', reason: 'A V2 rotation forecast is required for this V3 blend.', capture};
+  }
+  const marketMargin = -odds.homeSpread;
+  const homeEdge = model.margin - marketMargin;
+  const edge = Math.abs(homeEdge);
+  const winner = model.margin > 0 ? game.home.code : model.margin < 0 ? game.away.code : 'Even projection';
+  const projection = {winner, modelMargin: model.margin, marketMargin, edge};
+  if (homeEdge === 0) return {status: 'pass', reason: 'Model and market agree. No spread side.', projection, capture};
+  const side = homeEdge > 0 ? 'home' : 'away';
+  const line = side === 'home' ? odds.homeSpread : -odds.homeSpread;
+  const price = odds[side === 'home' ? 'homeSpreadPrice' : 'awaySpreadPrice'];
+  const selection = {side, line, price, book: odds.book, source, capturedAt: odds.fetchedAt};
+  if (edge < spreadMinimum) {
+    return {status: 'pass', reason: 'Unrounded edge is below 3 points.', projection, selection, capture};
+  }
+  if (!Number.isFinite(price) || Math.abs(price) < 100) {
+    return {status: 'unavailable', reason: 'The selected side has no price in this book capture.', projection, selection, capture};
+  }
+  return {status: 'match', reason: 'Clears the 3-point minimum.', projection, selection, capture};
+}
+
 function renderPicks(games) {
-  const preset = $('#picks-preset').value;
-  const results = games.map(game => ({game, ...paperPick(game, preset)}));
+  const preset = picksPreset.value;
+  const spread = preset === 'spread';
+  $('#picks-moneyline-note').hidden = spread;
+  $('#picks-spread-note').hidden = !spread;
+  const results = games.map(game => ({game, ...(spread ? paperSpread(game) : paperPick(game, preset))}));
+  if (spread) {
+    const request = state.spreadSlates.get(state.date);
+    const upcoming = games.filter(game => spreadPregame(game)).length;
+    const refreshed = results.filter(row => row.capture?.source === 'Refreshed quote').length;
+    const saved = results.filter(row => row.capture?.source === 'Saved snapshot').length;
+    const coverage = `${refreshed} refreshed and ${saved} saved captures for ${upcoming} pregame matchups.`;
+    $('#picks-spread-refresh').disabled = !upcoming || !state.v3 || Boolean(request?.pending);
+    $('#picks-spread-status').textContent = !upcoming ? 'The selected slate has no remaining pregame matchups.'
+      : !state.v3 ? 'The DraftKings refresh is unavailable. Reload the board to retry.'
+      : request?.pending ? 'Loading DraftKings quotes…'
+      : request?.failed ? `DraftKings refresh unavailable. ${coverage}`
+      : coverage;
+  }
   const matches = results.filter(result => result.status === 'match').length;
   const unavailable = results.filter(result => result.status === 'unavailable').length;
   $('#picks-summary').textContent = games.length
     ? `${matches} of ${games.length} match the paper rule. ${unavailable} unavailable.` : 'No games in this saved date.';
   const labels = {match: 'Paper match', pass: 'Pass', unavailable: 'Inputs unavailable'};
-  $('#picks-games').innerHTML = results.map(({game, status, side, quote, reason}) => `
+  $('#picks-games').innerHTML = results.map(({game, status, side, quote, reason, projection, selection, capture}) => `
     <article class="paper-pick" data-status="${status}">
       <h3>${esc(game.away.code)} at ${esc(game.home.code)}</h3>
       <p><strong>${labels[status]}</strong> · ${esc(reason)}</p>
       ${side ? `<p>${esc(versionLabel(game))} pick · ${esc(game[side].name)}</p>` : ''}
       ${quote ? `<p class="microcopy">${esc(quote)}</p>` : ''}
-      ${status === 'match' ? `<button type="button" class="secondary-button" data-pick-game="${esc(game.id)}" data-pick-side="${side}">Check price in Price Lab</button>` : ''}
+      ${projection ? `<p>Projected outright winner · <b>${esc(projection.winner)}</b></p>
+        <p>Home margin · Model ${signed(projection.modelMargin)} · Market ${signed(projection.marketMargin)}</p>
+        <p>Spread edge · ${num(projection.edge, 2)} pts</p>` : ''}
+      ${selection ? `<p>Spread side · <b>${esc(game[selection.side].code)} ${selection.line > 0 ? '+' : ''}${selection.line}</b></p>
+        <p class="microcopy">${esc(selection.book)} ${Number.isFinite(selection.price) && Math.abs(selection.price) >= 100
+          ? (selection.price > 0 ? '+' : '') + selection.price : 'price unavailable'} · ${esc(selection.source)} · captured ${stamp(selection.capturedAt)}</p>` : ''}
+      ${capture && !selection ? `<p class="microcopy">${esc(capture.odds.book)} · ${esc(capture.source)} · captured ${stamp(capture.odds.fetchedAt)}</p>` : ''}
+      ${status === 'match' ? `<button type="button" class="secondary-button" data-pick-game="${esc(game.id)}" data-pick-side="${side ?? selection.side}">Check price in Price Lab</button>` : ''}
     </article>`).join('');
 }
 
-$('#picks-preset').addEventListener('change', () => renderPicks(slateGames(state.date)));
+picksPreset.addEventListener('change', () => {
+  renderPicks(slateGames(state.date));
+  if (picksPreset.value === 'spread') void refreshSpreadQuotes();
+});
+$('#picks-spread-refresh').addEventListener('click', () => void refreshSpreadQuotes(true));
 $('#picks-games').addEventListener('click', event => {
   const button = event.target.closest('[data-pick-game]');
   if (!button) return;
+  const spread = picksPreset.value === 'spread';
+  let selection;
+  if (spread) {
+    const game = slateGames(state.date).find(item => item.id === button.dataset.pickGame);
+    if (!game) return;
+    const pick = paperSpread(game);
+    if (pick.status !== 'match') {
+      renderPicks(slateGames(state.date));
+      return;
+    }
+    selection = pick.selection;
+    const selectedOdds = pick.capture.odds;
+    const source = selectedOdds === game.odds ? 'saved' : 'refreshed';
+    if (state.version !== 'v3' || state.weight !== spreadWeight
+        || oddsFor(game, 'v3') !== selectedOdds || marketSource(game.date) !== source) {
+      clearMarketPricing();
+      if (source === 'refreshed') {
+        state.refreshedOdds[game.id] = selectedOdds;
+        saveSession('degen-v3-odds', state.refreshedOdds);
+      }
+      selectMarketSource(game.date, source);
+      state.version = 'v3';
+      state.weight = spreadWeight;
+      saveSession('degen-v3-weight', state.weight);
+    }
+  }
   state.gameId = button.dataset.pickGame;
-  $('#price-market').value = 'moneyline';
+  $('#price-market').value = spread ? 'spread' : 'moneyline';
   resetPriceInputs();
   $('#price-book').selectedIndex = 0;
   render();
-  $('#price-side').value = button.dataset.pickSide;
+  $('#price-side').value = selection?.side ?? button.dataset.pickSide;
+  if (selection) {
+    $('#price-format').value = 'american';
+    $('#price-line').value = selection.line;
+    $('#price-odds').value = selection.price;
+    loadCapturedPrice(selection);
+  }
   location.hash = 'price-lab';
   $('#price-odds').focus();
 });
@@ -716,6 +853,17 @@ $('#picks-games').addEventListener('click', event => {
 function resetPriceInputs() {
   invalidatePrice();
   for (const id of ['price-odds', 'price-line', 'price-captured']) $(`#${id}`).value = '';
+}
+
+function loadCapturedPrice({book, capturedAt, source}) {
+  fetchedQuote = {book, capturedAt, source};
+  const captured = new Date(capturedAt);
+  if (Number.isFinite(captured.getTime())) {
+    const localTime = new Date(captured.getTime() - captured.getTimezoneOffset() * 60000);
+    $('#price-captured').value = localTime.toISOString().slice(0, -1);
+  }
+  fetchStatus.textContent = quoteSource(fetchedQuote);
+  renderPriceQuote();
 }
 
 function renderShortlist(games) {
@@ -784,14 +932,7 @@ function renderShortlist(games) {
     $('#price-captured').value='';
     if (quote) {
       const odds=oddsFor(game);
-      const captured=new Date(odds.fetchedAt);
-      fetchedQuote={book:odds.book,capturedAt:odds.fetchedAt,source:marketName(game)};
-      if (Number.isFinite(captured.getTime())) {
-        const localTime=new Date(captured.getTime()-captured.getTimezoneOffset()*60000);
-        $('#price-captured').value=localTime.toISOString().slice(0,-1);
-      }
-      fetchStatus.textContent=quoteSource(fetchedQuote);
-      renderPriceQuote();
+      loadCapturedPrice({book: odds.book, capturedAt: odds.fetchedAt, source: marketName(game)});
     }
     location.hash='price-lab';
     $('#price-odds').focus();
@@ -928,7 +1069,14 @@ $('#add-leg').addEventListener('click',()=>{
 $('#parlay-legs').addEventListener('click',event=>{const button=event.target.closest('[data-remove]');if(button){state.legs.splice(Number(button.dataset.remove),1);$('#parlay-message').textContent='Leg removed.';renderParlay();}});
 $('#parlay-stake').addEventListener('input',()=>renderParlay());
 $('#game-list').addEventListener('click',event=>{const button=event.target.closest('[data-game]');if(button){invalidatePrice();state.gameId=button.dataset.game;render();$('#game-list [aria-pressed=true]').focus();}});
-document.querySelectorAll('[data-date]').forEach(button=>button.addEventListener('click',()=>{invalidatePrice();state.date=button.dataset.date;state.gameId=null;render();void loadPublishedUpdates(state.date);}));
+document.querySelectorAll('[data-date]').forEach(button => button.addEventListener('click', () => {
+  invalidatePrice();
+  state.date = button.dataset.date;
+  state.gameId = null;
+  render();
+  void loadPublishedUpdates(state.date);
+  if (picksPreset.value === 'spread') void refreshSpreadQuotes();
+}));
 try {
   const response=await fetch('data/games.json',{cache:'no-store'});
   if (!response.ok) throw new Error('No generated snapshot is available.');
@@ -936,8 +1084,12 @@ try {
   try {const v2Response=await fetch('data/v2.json',{cache:'no-store'}); if(v2Response.ok) state.v2=await v2Response.json();} catch {}
   state.v3 = await import('./v3.mjs').catch(() => null);
   if (!Array.isArray(state.data.games)) throw new Error('The snapshot has no game collection.');
+  if (picksPreset.value === 'spread' && !dates.includes(params.get('date'))) {
+    state.date = dates.find(date => slateGames(date).some(game => spreadPregame(game))) ?? state.date;
+  }
   render();
   void loadPublishedUpdates(state.date);
+  if (picksPreset.value === 'spread') void refreshSpreadQuotes();
   void fetch('data/picks-schedule.json').then(async response => {
     if (!response.ok) return;
     state.picksSchedule = await response.json();
