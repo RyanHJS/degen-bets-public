@@ -56,17 +56,32 @@ function selectMarketSource(date, source) {
   state.sources.set(date, source);
   saveSession('degen-board-market-sources', Object.fromEntries(state.sources));
 }
-const oddsFor = (game, version=state.version) => version === 'v3' && marketSource(game?.date) === 'refreshed'
-  ? (state.v3?.usableMarketOdds(game, state.refreshedOdds[game?.id]) ? state.refreshedOdds[game.id] : null) : game?.odds;
+function refreshedQuote(game) {
+  if (!game || marketSource(game.date) !== 'refreshed') return null;
+  const quote = state.refreshedOdds[game.id];
+  return state.v3?.usableMarketOdds(game, quote) ? quote : null;
+}
+const oddsFor = (game, version=state.version) => {
+  if (version !== 'v3') return game?.odds;
+  return refreshedQuote(game) ??
+    (game && state.v3?.usableMarketOdds(game, game.odds) ? game.odds : null);
+};
 const hasMarket = game => Boolean(oddsFor(game)?.book);
 const hasMarketLines = odds => Number.isFinite(odds?.homeSpread) && Number.isFinite(odds?.total);
-const marketName = game => state.version === 'v3' && marketSource(game.date) === 'refreshed'
-  ? 'Refreshed quote' : 'Saved snapshot';
+const marketName = game => {
+  if (state.version !== 'v3' || marketSource(game.date) !== 'refreshed') return 'Saved snapshot';
+  return refreshedQuote(game) ? 'Refreshed quote' : 'Saved snapshot (fallback)';
+};
 const v3Unavailable = game => {
-  if (!hasMarketLines(oddsFor(game))) return `${marketName(game)} needs both a spread and total for V3.`;
-  if (!state.v3) return 'V3 model is unavailable.';
-  if (!v2For(game)) return 'V3 needs the market-independent V2 forecast for this matchup.';
-  return `${marketName(game)} could not be used for this V3 forecast. Check quote age and game status.`;
+  if (!state.v3) return 'V3 model is unavailable. Use V1 or V2 and try reloading the board.';
+  if (!v2For(game)) return 'V3 needs a V2 forecast for this matchup. Use V1.';
+  if (state.weight > 0 && !oddsFor(game)) {
+    if (Date.parse(game.tip) <= Date.now() || (game.status && game.status !== 'STATUS_SCHEDULED')) {
+      return 'This matchup is past its pregame window. Use V1 or V2 to view a saved forecast.';
+    }
+    return 'No usable pregame spread and total for this matchup. Refresh DraftKings quotes or set market influence to 0%.';
+  }
+  return 'V3 could not use the saved model inputs for this matchup. Use V1 or V2.';
 };
 const currentGame = () => state.data?.games.find(game => game.id===state.gameId);
 const v2Entry = game => {
@@ -128,12 +143,14 @@ function render() {
   $('#market-source').value = marketSource(state.date);
   $('#refresh-draftkings').disabled = Boolean(state.refresh) || !games.length || !state.v3?.fetchSlateOdds;
   const withLines = games.filter(item => hasMarketLines(oddsFor(item))).length;
+  const refreshedCount = state.version === 'v3' ? games.filter(refreshedQuote).length : 0;
+  const savedCount = withLines - refreshedCount;
   const details = state.refreshStatus.get(state.date);
   $('#draftkings-status').textContent = [
     details || (!state.v3 ? 'V3 model and DraftKings refresh are unavailable.' : ''),
-    withLines
-      ? `${withLines} of ${games.length} games have a spread and total from the selected source.`
-      : 'Prices unavailable from the selected source.',
+    state.version === 'v3'
+      ? `${refreshedCount} refreshed and ${savedCount} saved matchups with usable market lines out of ${games.length}.`
+      : `${withLines} of ${games.length} games have saved spread and total lines.`,
   ].filter(Boolean).join(' ');
   renderShortlist(games);
   renderSavedStake(game);
