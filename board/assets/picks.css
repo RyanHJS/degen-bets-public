@@ -1,0 +1,25 @@
+#picks .panel-heading { flex-wrap: wrap; gap: 12px; }
+.picks-controls, .picks-summary { margin: 12px 18px; }
+.picks-controls label { display: inline-block; margin-right: 8px; }
+.picks-controls select { max-width: 100%; }
+.picks-summary { font-weight: 650; }
+#picks-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+.paper-pick {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.paper-pick h3, .paper-pick p { margin: 0; }
+.paper-pick .secondary-button { margin-top: auto; }
+.paper-pick[data-status="match"] strong { color: var(--lime); }

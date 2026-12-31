@@ -1,0 +1,174 @@
+{
+  "sources": {
+    "2026-12-29": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261229",
+    "2026-12-30": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+    "2026-12-31": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231"
+  },
+  "games": {
+    "401910220": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T00:00Z",
+      "home": "DET",
+      "away": "NOP",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910221": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T00:30Z",
+      "home": "TOR",
+      "away": "WAS",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910222": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T01:00Z",
+      "home": "CHI",
+      "away": "BOS",
+      "neutral": false,
+      "backToBack": {
+        "home": true,
+        "away": false
+      }
+    },
+    "401910223": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T02:00Z",
+      "home": "PHX",
+      "away": "PHI",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": true
+      }
+    },
+    "401910224": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T02:00Z",
+      "home": "UTA",
+      "away": "NYK",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910225": {
+      "date": "2026-12-30",
+      "tip": "2026-12-31T03:00Z",
+      "home": "GSW",
+      "away": "HOU",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": true
+      }
+    },
+    "401910226": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T18:00Z",
+      "home": "CHA",
+      "away": "SAS",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910227": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T20:00Z",
+      "home": "ATL",
+      "away": "MIL",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910228": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T20:00Z",
+      "home": "CLE",
+      "away": "LAC",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910229": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T20:00Z",
+      "home": "IND",
+      "away": "ORL",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910230": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T21:00Z",
+      "home": "MIN",
+      "away": "DEN",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910231": {
+      "date": "2026-12-31",
+      "tip": "2026-12-31T23:00Z",
+      "home": "SAC",
+      "away": "BKN",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910232": {
+      "date": "2026-12-31",
+      "tip": "2027-01-01T01:00Z",
+      "home": "NOP",
+      "away": "LAL",
+      "neutral": false,
+      "backToBack": {
+        "home": true,
+        "away": false
+      }
+    },
+    "401910233": {
+      "date": "2026-12-31",
+      "tip": "2027-01-01T01:00Z",
+      "home": "OKC",
+      "away": "MIA",
+      "neutral": false,
+      "backToBack": {
+        "home": false,
+        "away": false
+      }
+    },
+    "401910234": {
+      "date": "2026-12-31",
+      "tip": "2027-01-01T02:00Z",
+      "home": "PHX",
+      "away": "NYK",
+      "neutral": false,
+      "backToBack": {
+        "home": true,
+        "away": true
+      }
+    }
+  }
+}

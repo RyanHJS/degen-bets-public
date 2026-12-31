@@ -27,7 +27,7 @@ const savedWeight = readSession('degen-v3-weight');
 const refreshedOdds = readSession('degen-v3-odds');
 const savedSources = readSession('degen-board-market-sources');
 const state = {
-  data: null, v2: null, v3: null, date: dates.includes(params.get('date')) ? params.get('date') : dates[0],
+  data: null, v2: null, v3: null, picksSchedule: null, date: dates.includes(params.get('date')) ? params.get('date') : dates[0],
   gameId: null, version: Object.hasOwn(versions, params.get('version')) ? params.get('version') : 'v1',
   chart: 'margin', compareSide: 'home', legs: [], quote: null,
   weight: Number.isFinite(savedWeight) && savedWeight >= 0 && savedWeight <= 1 ? savedWeight : .25,
@@ -152,6 +152,7 @@ function render() {
       ? `${refreshedCount} refreshed and ${savedCount} saved matchups with usable market lines out of ${games.length}.`
       : `${withLines} of ${games.length} games have saved spread and total lines.`,
   ].filter(Boolean).join(' ');
+  renderPicks(games);
   renderShortlist(games);
   renderSavedStake(game);
   if (!game) return;
@@ -638,6 +639,85 @@ function clearQuote() {
   $('#price-result').textContent='Fetch or enter a quote to see break-even, refund chance and expected net.';
 }
 
+function paperPick(game, preset) {
+  const probabilities = modelFor(game)?.probabilities;
+  const home = probabilities?.homeWin, away = probabilities?.awayWin;
+  if (!Number.isFinite(home) || !Number.isFinite(away)) {
+    return {status: 'unavailable', reason: 'Selected forecast unavailable.'};
+  }
+  if (home === away) return {status: 'pass', reason: 'The forecast gives both teams the same win chance.'};
+  const side = home > away ? 'home' : 'away';
+  const odds = oddsFor(game);
+  const prices = [odds?.homeMoneyline, odds?.awayMoneyline];
+  const verifiedPair = odds?.book && prices.every(price => Number.isFinite(price) && Math.abs(price) >= 100)
+    && Date.parse(odds.fetchedAt) < Date.parse(game.tip) && Date.parse(odds.fetchedAt) <= Date.now();
+  if (!verifiedPair) {
+    return {side, status: 'unavailable', reason: 'Two pregame moneylines from one book are required. For an upcoming game, check DraftKings refresh in V3.'};
+  }
+  const [homePrice, awayPrice] = prices.map(price => decimalOdds(price, 'american'));
+  const price = odds[side === 'home' ? 'homeMoneyline' : 'awayMoneyline'];
+  const quote = `${odds.book} ${price > 0 ? '+' : ''}${price} · ${marketName(game)} · captured ${stamp(odds.fetchedAt)}`;
+  const difference = side === 'home' ? homePrice - awayPrice : awayPrice - homePrice;
+  if (difference >= 0) {
+    return {side, quote, status: 'pass', reason: difference === 0 ? 'The book prices both sides equally.' : 'The model picked the underdog.'};
+  }
+  const schedule = state.picksSchedule?.games?.[game.id];
+  const matchedSchedule = schedule?.date === game.date && Date.parse(schedule.tip) === Date.parse(game.tip)
+    && schedule.home === game.home.code && schedule.away === game.away.code;
+  if (preset === 'away') {
+    if (side !== 'away') return {side, quote, status: 'pass', reason: 'The model picked the home favorite.'};
+    if (!matchedSchedule || typeof schedule.neutral !== 'boolean') {
+      return {side, quote, status: 'unavailable', reason: 'Venue verification is missing.'};
+    }
+    if (schedule.neutral) return {side, quote, status: 'pass', reason: 'Neutral venue.'};
+  } else {
+    const rest = matchedSchedule ? schedule.backToBack : null;
+    if (!['home', 'away'].every(team => typeof rest?.[team] === 'boolean')) {
+      return {side, quote, status: 'unavailable', reason: 'The prior-day schedule or final is unverified.'};
+    }
+    if (!rest[side]) return {side, quote, status: 'pass', reason: 'The favorite did not play the previous Eastern date.'};
+  }
+  const archived = Date.parse(game.tip) <= Date.now() || (game.status && game.status !== 'STATUS_SCHEDULED');
+  return {side, quote, status: 'match', reason: archived ? 'Matches the rule on the saved slate.' : 'Matches the paper rule at the captured price.'};
+}
+
+function renderPicks(games) {
+  const preset = $('#picks-preset').value;
+  const results = games.map(game => ({game, ...paperPick(game, preset)}));
+  const matches = results.filter(result => result.status === 'match').length;
+  const unavailable = results.filter(result => result.status === 'unavailable').length;
+  $('#picks-summary').textContent = games.length
+    ? `${matches} of ${games.length} match the paper rule. ${unavailable} unavailable.` : 'No games in this saved date.';
+  const labels = {match: 'Paper match', pass: 'Pass', unavailable: 'Inputs unavailable'};
+  $('#picks-games').innerHTML = results.map(({game, status, side, quote, reason}) => `
+    <article class="paper-pick" data-status="${status}">
+      <h3>${esc(game.away.code)} at ${esc(game.home.code)}</h3>
+      <p><strong>${labels[status]}</strong> · ${esc(reason)}</p>
+      ${side ? `<p>${esc(versionLabel(game))} pick · ${esc(game[side].name)}</p>` : ''}
+      ${quote ? `<p class="microcopy">${esc(quote)}</p>` : ''}
+      ${status === 'match' ? `<button type="button" class="secondary-button" data-pick-game="${esc(game.id)}" data-pick-side="${side}">Check price in Price Lab</button>` : ''}
+    </article>`).join('');
+}
+
+$('#picks-preset').addEventListener('change', () => renderPicks(slateGames(state.date)));
+$('#picks-games').addEventListener('click', event => {
+  const button = event.target.closest('[data-pick-game]');
+  if (!button) return;
+  state.gameId = button.dataset.pickGame;
+  $('#price-market').value = 'moneyline';
+  resetPriceInputs();
+  $('#price-book').selectedIndex = 0;
+  render();
+  $('#price-side').value = button.dataset.pickSide;
+  location.hash = 'price-lab';
+  $('#price-odds').focus();
+});
+
+function resetPriceInputs() {
+  invalidatePrice();
+  for (const id of ['price-odds', 'price-line', 'price-captured']) $(`#${id}`).value = '';
+}
+
 function renderShortlist(games) {
   const rows=[], missing=[];
   for (const game of games) {
@@ -740,8 +820,7 @@ function invalidatePrice(event) {
 }
 
 function clearMarketPricing() {
-  invalidatePrice();
-  for (const id of ['price-odds', 'price-line', 'price-captured']) $(`#${id}`).value = '';
+  resetPriceInputs();
   if (state.legs.length) {
     state.legs = [];
     $('#parlay-message').textContent = 'Parlay cleared because the market inputs changed.';
@@ -859,11 +938,17 @@ try {
   if (!Array.isArray(state.data.games)) throw new Error('The snapshot has no game collection.');
   render();
   void loadPublishedUpdates(state.date);
+  void fetch('data/picks-schedule.json').then(async response => {
+    if (!response.ok) return;
+    state.picksSchedule = await response.json();
+    renderPicks(slateGames(state.date));
+  }).catch(() => {});
   const report=await fetch('data/forecasts.html',{method:'HEAD'});
   if(report.ok) $('#report-link').href='data/forecasts.html';
 } catch(error) {
   $('#data-error').hidden=false;
   $('#data-error').innerHTML=`${esc(error.message)} <a href="data/">Open reproduction instructions</a> or <a href="experiments/index.html">use the self-contained notebooks</a>.`;
+  $('#picks-summary').textContent = 'Saved slate unavailable.';
   $('#game-list').innerHTML='<p class="empty-state">Snapshot unavailable. Use the report and notebooks above.</p>';
   $('#decision-summary').innerHTML='<div class="decision-status">Forecast unavailable</div><div><h2>Forecast data unavailable.</h2><p>No estimates or picks are invented. Open the data instructions to generate the local snapshot.</p></div>';
 }
