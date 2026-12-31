@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>December 30 paper snapshot | Degen Bets</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/theme.mjs"></script>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/documents.css">
+</head>
+<body class="document">
+<header class="lab-nav">
+  <a class="lab-brand" href="index.html">Degen Bets</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Game Board</a>
+    <a href="strategy.html">Strategy Lab</a>
+    <a href="history.html">Final Scores</a>
+    <a href="experiments/index.html">Notebooks</a>
+  </nav>
+  <button id="theme-toggle" type="button">Light mode</button>
+</header>
+<main>
+  <h1>December 30, 2026 NBA paper snapshot</h1>
+  <p><strong>No bet ranked first</strong> under Least downside, leaving the full $50 budget idle. The paper comparison locked at <time datetime="2026-12-31T00:05:18.583Z">4:05:18 p.m. Vancouver time</time>. Each alternative uses its own $50 budget and $10 tickets.</p>
+  <p><a href="2026-12-30-forecasts.json" download>Download frozen forecasts (JSON)</a> · <a href="2026-12-30-tickets.json" download>Download locked paper tickets (JSON)</a></p>
+
+  <h2>Locked strategies</h2>
+  <p>Least downside ranks by fewest losing slates, then highest fifth-percentile net, then highest average net. The figures below come from 5,000 simulated slates. Full-win return includes the ticket stakes.</p>
+  <div class="table-scroll">
+<table><thead><tr><th>Strategy in rank order</th><th>Stake</th><th>Idle</th><th>Average net</th><th>Losing slates</th><th>Full-win return</th></tr></thead><tbody>
+<tr><td>No bet</td><td>$0.00</td><td>$50.00</td><td>$0.00</td><td>0/5,000</td><td>$0.00</td></tr>
+<tr><td>Spread singles</td><td>$50.00</td><td>$0.00</td><td>$4.31</td><td>1,899/5,000</td><td>$96.44</td></tr>
+<tr><td>Singles + 2-leg parlay</td><td>$50.00</td><td>$0.00</td><td>$0.54</td><td>2,513/5,000</td><td>$98.83</td></tr>
+<tr><td>Favorite moneylines</td><td>$50.00</td><td>$0.00</td><td>−$8.21</td><td>3,397/5,000</td><td>$71.02</td></tr>
+<tr><td>Model-winner moneylines</td><td>$50.00</td><td>$0.00</td><td>−$8.21</td><td>3,397/5,000</td><td>$71.02</td></tr>
+<tr><td>3-leg parlays</td><td>$10.00</td><td>$40.00</td><td>$4.72</td><td>3,948/5,000</td><td>$69.95</td></tr>
+<tr><td>4-leg parlays</td><td>$10.00</td><td>$40.00</td><td>$4.46</td><td>4,478/5,000</td><td>$138.53</td></tr>
+</tbody></table>
+</div>
+
+  <h2>Frozen forecasts</h2>
+  <p>V1 and experimental V2 are archived forecasts. V2 adds older player availability, expected minutes and schedule-derived rest to the historical portion of V1. It retains V1’s 25% saved market weight on December 30. V3 uses those older injury and rest inputs and blends in the captured spread and total at 50%.</p>
+  <p>DraftKings quotes came via ESPN at 4:01:10 p.m. Vancouver time. The book’s update time is unknown. New Orleans at Detroit was already past its scheduled tip at capture and was excluded from prospective grading and ticket selection. ESPN returned nine December 31 matchups without DraftKings prices. Their archived V1 and V2 forecasts are in the download.</p>
+  <div class="table-scroll">
+<table><thead><tr><th>December 30 matchup</th><th>V1 home win</th><th>V2 home win</th><th>V3 home win</th><th>V3 score (away–home)</th></tr></thead><tbody>
+<tr><td>NOP at DET</td><td>57.66%</td><td>60.24%</td><td>Past scheduled tip</td><td>—</td></tr>
+<tr><td>WAS at TOR</td><td>55.26%</td><td>55.00%</td><td>59.32%</td><td>108.24–112.24</td></tr>
+<tr><td>BOS at CHI</td><td>40.64%</td><td>37.40%</td><td>30.36%</td><td>116.41–109.00</td></tr>
+<tr><td>PHI at PHX</td><td>52.70%</td><td>55.10%</td><td>55.10%</td><td>110.15–112.99</td></tr>
+<tr><td>NYK at UTA</td><td>45.32%</td><td>46.96%</td><td>44.10%</td><td>113.52–111.26</td></tr>
+<tr><td>HOU at GSW</td><td>42.32%</td><td>43.12%</td><td>43.12%</td><td>112.10–110.00</td></tr>
+</tbody></table>
+</div>
+  <p>The NBA’s 6:45 p.m. ET injury report was received at 4:01:52 p.m. Vancouver time and is a separate record. V3 uses V2’s earlier 12:30 a.m. ET injury inputs.</p>
+  <p><a href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230">ESPN December 30 scoreboard</a> · <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_30AM.pdf">Earlier NBA injury report</a> · <a href="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_45PM.pdf">Later NBA injury report</a></p>
+</main>
+</body>
+</html>

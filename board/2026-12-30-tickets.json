@@ -1,0 +1,1035 @@
+{
+  "date": "2026-12-30",
+  "timezone": "America/Vancouver",
+  "lockedAt": "2026-12-31T00:05:18.583Z",
+  "kind": "prospective paper tickets",
+  "unit": 10,
+  "budget": 50,
+  "objective": "downside",
+  "objectiveLabel": "Least downside",
+  "rankingRule": "Fewest losing slates, then highest 5th-percentile net, then highest average net.",
+  "modeledGames": 5,
+  "issues": [],
+  "leaderId": "no-bet",
+  "eligibleGames": [
+    {
+      "id": "401910221",
+      "tip": "2026-12-31T00:30Z",
+      "modelSeed": 1746875640
+    },
+    {
+      "id": "401910222",
+      "tip": "2026-12-31T01:00Z",
+      "modelSeed": 1540649853
+    },
+    {
+      "id": "401910223",
+      "tip": "2026-12-31T02:00Z",
+      "modelSeed": 2021944533
+    },
+    {
+      "id": "401910224",
+      "tip": "2026-12-31T02:00Z",
+      "modelSeed": 2516647502
+    },
+    {
+      "id": "401910225",
+      "tip": "2026-12-31T03:00Z",
+      "modelSeed": 1681774171
+    }
+  ],
+  "excludedGames": [
+    {
+      "id": "401910220",
+      "tip": "2026-12-31T00:00Z",
+      "gradeStatus": "started_final_or_past_scheduled_tip"
+    }
+  ],
+  "scenarios": [
+    {
+      "rank": 1,
+      "id": "no-bet",
+      "name": "No bet",
+      "rule": "Keep the full budget idle.",
+      "drawCount": 5000,
+      "totalPayoutCents": 0,
+      "profitableDraws": 0,
+      "flatDraws": 5000,
+      "losingDraws": 0,
+      "profitThresholds": [],
+      "best": {
+        "netCents": 0,
+        "draws": 5000
+      },
+      "staked": 0,
+      "idle": 50,
+      "net": 0,
+      "payout": 0,
+      "profitable": 0,
+      "flat": 100,
+      "losing": 0,
+      "tail": 0,
+      "upside": 0,
+      "available": true,
+      "fullWinNetCents": 0,
+      "tickets": []
+    },
+    {
+      "rank": 2,
+      "id": "spreads",
+      "name": "Spread singles",
+      "rule": "Take the priced spread side with the highest model net per dollar per game, then rank across games.",
+      "drawCount": 5000,
+      "totalPayoutCents": 27153396,
+      "profitableDraws": 3101,
+      "flatDraws": 0,
+      "losingDraws": 1899,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 1250,
+          "draws": 1365
+        },
+        {
+          "percent": 50,
+          "netCents": 2500,
+          "draws": 1365
+        },
+        {
+          "percent": 100,
+          "netCents": 5000,
+          "draws": 0
+        }
+      ],
+      "best": {
+        "netCents": 4644,
+        "draws": 269
+      },
+      "staked": 50,
+      "idle": 0,
+      "net": 4.306792,
+      "payout": 54.306791999999994,
+      "profitable": 62.019999999999996,
+      "flat": 0,
+      "losing": 37.980000000000004,
+      "tail": -31.07,
+      "upside": 46.44,
+      "available": true,
+      "fullWinNetCents": 4644,
+      "tickets": [
+        {
+          "id": "spreads-1",
+          "stakeCents": 1000,
+          "returnCents": 1893,
+          "fullWinNetCents": 893,
+          "legs": [
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 12.5,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910222",
+              "team": "CHI",
+              "matchup": "BOS at CHI",
+              "ev": 0.16145714285714285,
+              "win": 0.6136,
+              "loss": 0.38639999999999997
+            }
+          ]
+        },
+        {
+          "id": "spreads-2",
+          "stakeCents": 1000,
+          "returnCents": 1952,
+          "fullWinNetCents": 952,
+          "legs": [
+            {
+              "american": -105,
+              "decimal": 1.9523809523809523,
+              "line": 7.5,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910221",
+              "team": "WAS",
+              "matchup": "WAS at TOR",
+              "ev": 0.1515142857142857,
+              "win": 0.5898,
+              "loss": 0.4102
+            }
+          ]
+        },
+        {
+          "id": "spreads-3",
+          "stakeCents": 1000,
+          "returnCents": 1893,
+          "fullWinNetCents": 893,
+          "legs": [
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 5.5,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910224",
+              "team": "UTA",
+              "matchup": "NYK at UTA",
+              "ev": 0.0698428571428572,
+              "win": 0.5652,
+              "loss": 0.43479999999999996
+            }
+          ]
+        },
+        {
+          "id": "spreads-4",
+          "stakeCents": 1000,
+          "returnCents": 1980,
+          "fullWinNetCents": 980,
+          "legs": [
+            {
+              "american": -102,
+              "decimal": 1.9803921568627452,
+              "line": 3.5,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910223",
+              "team": "PHI",
+              "matchup": "PHI at PHX",
+              "ev": 0.038517647058823545,
+              "win": 0.5244,
+              "loss": 0.4756
+            }
+          ]
+        },
+        {
+          "id": "spreads-5",
+          "stakeCents": 1000,
+          "returnCents": 1926,
+          "fullWinNetCents": 926,
+          "legs": [
+            {
+              "american": -108,
+              "decimal": 1.925925925925926,
+              "line": 4.5,
+              "gameTip": "2026-12-31T03:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910225",
+              "team": "GSW",
+              "matchup": "HOU at GSW",
+              "ev": 0.009570370370370451,
+              "win": 0.5242,
+              "loss": 0.4758
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "mixed",
+      "name": "Singles + 2-leg parlay",
+      "rule": "Reserve one unit for the highest modeled return cross-game favorite and spread pair. Fill other units with alternating favorite and spread singles from distinct games.",
+      "drawCount": 5000,
+      "totalPayoutCents": 25268379,
+      "profitableDraws": 2487,
+      "flatDraws": 0,
+      "losingDraws": 2513,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 1250,
+          "draws": 1703
+        },
+        {
+          "percent": 50,
+          "netCents": 2500,
+          "draws": 1399
+        },
+        {
+          "percent": 100,
+          "netCents": 5000,
+          "draws": 0
+        }
+      ],
+      "best": {
+        "netCents": 4883,
+        "draws": 564
+      },
+      "staked": 50,
+      "idle": 0,
+      "net": 0.5367580000000001,
+      "payout": 50.536758,
+      "profitable": 49.74,
+      "flat": 0,
+      "losing": 50.260000000000005,
+      "tail": -34.59,
+      "upside": 48.83,
+      "available": true,
+      "fullWinNetCents": 4883,
+      "tickets": [
+        {
+          "id": "mixed-1",
+          "stakeCents": 1000,
+          "returnCents": 1541,
+          "fullWinNetCents": 541,
+          "legs": [
+            {
+              "american": -185,
+              "decimal": 1.5405405405405406,
+              "line": null,
+              "gameTip": "2026-12-31T03:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910225",
+              "team": "HOU",
+              "matchup": "HOU at GSW",
+              "ev": -0.12374054054054057,
+              "win": 0.5688,
+              "loss": 0.4312
+            }
+          ]
+        },
+        {
+          "id": "mixed-2",
+          "stakeCents": 1000,
+          "returnCents": 1893,
+          "fullWinNetCents": 893,
+          "legs": [
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 12.5,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910222",
+              "team": "CHI",
+              "matchup": "BOS at CHI",
+              "ev": 0.16145714285714285,
+              "win": 0.6136,
+              "loss": 0.38639999999999997
+            }
+          ]
+        },
+        {
+          "id": "mixed-3",
+          "stakeCents": 1000,
+          "returnCents": 1581,
+          "fullWinNetCents": 581,
+          "legs": [
+            {
+              "american": -172,
+              "decimal": 1.5813953488372094,
+              "line": null,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "home",
+              "gameId": "401910223",
+              "team": "PHX",
+              "matchup": "PHI at PHX",
+              "ev": -0.12865116279069755,
+              "win": 0.551,
+              "loss": 0.44899999999999995
+            }
+          ]
+        },
+        {
+          "id": "mixed-4",
+          "stakeCents": 1000,
+          "returnCents": 1952,
+          "fullWinNetCents": 952,
+          "legs": [
+            {
+              "american": -105,
+              "decimal": 1.9523809523809523,
+              "line": 7.5,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910221",
+              "team": "WAS",
+              "matchup": "WAS at TOR",
+              "ev": 0.1515142857142857,
+              "win": 0.5898,
+              "loss": 0.4102
+            }
+          ]
+        },
+        {
+          "id": "mixed-5",
+          "stakeCents": 1000,
+          "returnCents": 2916,
+          "fullWinNetCents": 1916,
+          "legs": [
+            {
+              "american": -185,
+              "decimal": 1.5405405405405406,
+              "line": null,
+              "gameTip": "2026-12-31T03:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910225",
+              "team": "HOU",
+              "matchup": "HOU at GSW",
+              "ev": -0.12374054054054057,
+              "win": 0.5688,
+              "loss": 0.4312
+            },
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 12.5,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910222",
+              "team": "CHI",
+              "matchup": "BOS at CHI",
+              "ev": 0.16145714285714285,
+              "win": 0.6136,
+              "loss": 0.38639999999999997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "favorites",
+      "name": "Favorite moneylines",
+      "rule": "Take the shorter priced moneyline per game. Rank favorites by model net per dollar.",
+      "drawCount": 5000,
+      "totalPayoutCents": 20893912,
+      "profitableDraws": 1603,
+      "flatDraws": 0,
+      "losingDraws": 3397,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 1250,
+          "draws": 377
+        },
+        {
+          "percent": 50,
+          "netCents": 2500,
+          "draws": 0
+        },
+        {
+          "percent": 100,
+          "netCents": 5000,
+          "draws": 0
+        }
+      ],
+      "best": {
+        "netCents": 2102,
+        "draws": 377
+      },
+      "staked": 50,
+      "idle": 0,
+      "net": -8.212176,
+      "payout": 41.787824,
+      "profitable": 32.06,
+      "flat": 0,
+      "losing": 67.94,
+      "tail": -35.31,
+      "upside": 21.02,
+      "available": true,
+      "fullWinNetCents": 2102,
+      "tickets": [
+        {
+          "id": "favorites-1",
+          "stakeCents": 1000,
+          "returnCents": 1541,
+          "fullWinNetCents": 541,
+          "legs": [
+            {
+              "american": -185,
+              "decimal": 1.5405405405405406,
+              "line": null,
+              "gameTip": "2026-12-31T03:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910225",
+              "team": "HOU",
+              "matchup": "HOU at GSW",
+              "ev": -0.12374054054054057,
+              "win": 0.5688,
+              "loss": 0.4312
+            }
+          ]
+        },
+        {
+          "id": "favorites-2",
+          "stakeCents": 1000,
+          "returnCents": 1581,
+          "fullWinNetCents": 581,
+          "legs": [
+            {
+              "american": -172,
+              "decimal": 1.5813953488372094,
+              "line": null,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "home",
+              "gameId": "401910223",
+              "team": "PHX",
+              "matchup": "PHI at PHX",
+              "ev": -0.12865116279069755,
+              "win": 0.551,
+              "loss": 0.44899999999999995
+            }
+          ]
+        },
+        {
+          "id": "favorites-3",
+          "stakeCents": 1000,
+          "returnCents": 1469,
+          "fullWinNetCents": 469,
+          "legs": [
+            {
+              "american": -213,
+              "decimal": 1.4694835680751175,
+              "line": null,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910224",
+              "team": "NYK",
+              "matchup": "NYK at UTA",
+              "ev": -0.17855868544600922,
+              "win": 0.559,
+              "loss": 0.44099999999999995
+            }
+          ]
+        },
+        {
+          "id": "favorites-4",
+          "stakeCents": 1000,
+          "returnCents": 1167,
+          "fullWinNetCents": 167,
+          "legs": [
+            {
+              "american": -600,
+              "decimal": 1.1666666666666667,
+              "line": null,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910222",
+              "team": "BOS",
+              "matchup": "BOS at CHI",
+              "ev": -0.18753333333333327,
+              "win": 0.6964,
+              "loss": 0.3036
+            }
+          ]
+        },
+        {
+          "id": "favorites-5",
+          "stakeCents": 1000,
+          "returnCents": 1344,
+          "fullWinNetCents": 344,
+          "legs": [
+            {
+              "american": -291,
+              "decimal": 1.343642611683849,
+              "line": null,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "home",
+              "gameId": "401910221",
+              "team": "TOR",
+              "matchup": "WAS at TOR",
+              "ev": -0.20295120274914089,
+              "win": 0.5932,
+              "loss": 0.40680000000000005
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "model-winners",
+      "name": "Model-winner moneylines",
+      "rule": "Take the priced team that wins more often than it loses in the model for each game, then rank by model net per dollar.",
+      "drawCount": 5000,
+      "totalPayoutCents": 20893912,
+      "profitableDraws": 1603,
+      "flatDraws": 0,
+      "losingDraws": 3397,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 1250,
+          "draws": 377
+        },
+        {
+          "percent": 50,
+          "netCents": 2500,
+          "draws": 0
+        },
+        {
+          "percent": 100,
+          "netCents": 5000,
+          "draws": 0
+        }
+      ],
+      "best": {
+        "netCents": 2102,
+        "draws": 377
+      },
+      "staked": 50,
+      "idle": 0,
+      "net": -8.212176,
+      "payout": 41.787824,
+      "profitable": 32.06,
+      "flat": 0,
+      "losing": 67.94,
+      "tail": -35.31,
+      "upside": 21.02,
+      "available": true,
+      "fullWinNetCents": 2102,
+      "tickets": [
+        {
+          "id": "model-winners-1",
+          "stakeCents": 1000,
+          "returnCents": 1541,
+          "fullWinNetCents": 541,
+          "legs": [
+            {
+              "american": -185,
+              "decimal": 1.5405405405405406,
+              "line": null,
+              "gameTip": "2026-12-31T03:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910225",
+              "team": "HOU",
+              "matchup": "HOU at GSW",
+              "ev": -0.12374054054054057,
+              "win": 0.5688,
+              "loss": 0.4312
+            }
+          ]
+        },
+        {
+          "id": "model-winners-2",
+          "stakeCents": 1000,
+          "returnCents": 1581,
+          "fullWinNetCents": 581,
+          "legs": [
+            {
+              "american": -172,
+              "decimal": 1.5813953488372094,
+              "line": null,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "home",
+              "gameId": "401910223",
+              "team": "PHX",
+              "matchup": "PHI at PHX",
+              "ev": -0.12865116279069755,
+              "win": 0.551,
+              "loss": 0.44899999999999995
+            }
+          ]
+        },
+        {
+          "id": "model-winners-3",
+          "stakeCents": 1000,
+          "returnCents": 1469,
+          "fullWinNetCents": 469,
+          "legs": [
+            {
+              "american": -213,
+              "decimal": 1.4694835680751175,
+              "line": null,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910224",
+              "team": "NYK",
+              "matchup": "NYK at UTA",
+              "ev": -0.17855868544600922,
+              "win": 0.559,
+              "loss": 0.44099999999999995
+            }
+          ]
+        },
+        {
+          "id": "model-winners-4",
+          "stakeCents": 1000,
+          "returnCents": 1167,
+          "fullWinNetCents": 167,
+          "legs": [
+            {
+              "american": -600,
+              "decimal": 1.1666666666666667,
+              "line": null,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "away",
+              "gameId": "401910222",
+              "team": "BOS",
+              "matchup": "BOS at CHI",
+              "ev": -0.18753333333333327,
+              "win": 0.6964,
+              "loss": 0.3036
+            }
+          ]
+        },
+        {
+          "id": "model-winners-5",
+          "stakeCents": 1000,
+          "returnCents": 1344,
+          "fullWinNetCents": 344,
+          "legs": [
+            {
+              "american": -291,
+              "decimal": 1.343642611683849,
+              "line": null,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "moneyline",
+              "side": "home",
+              "gameId": "401910221",
+              "team": "TOR",
+              "matchup": "WAS at TOR",
+              "ev": -0.20295120274914089,
+              "win": 0.5932,
+              "loss": 0.40680000000000005
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "parlay-3",
+      "name": "3-leg parlays",
+      "rule": "Rank the best eligible favorite or spread per game by model net per dollar. Group into disjoint 3-game tickets.",
+      "drawCount": 5000,
+      "totalPayoutCents": 7358740,
+      "profitableDraws": 1052,
+      "flatDraws": 0,
+      "losingDraws": 3948,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 250,
+          "draws": 1052
+        },
+        {
+          "percent": 50,
+          "netCents": 500,
+          "draws": 1052
+        },
+        {
+          "percent": 100,
+          "netCents": 1000,
+          "draws": 1052
+        }
+      ],
+      "best": {
+        "netCents": 5995,
+        "draws": 1052
+      },
+      "staked": 10,
+      "idle": 40,
+      "net": 4.71748,
+      "payout": 14.71748,
+      "profitable": 21.04,
+      "flat": 0,
+      "losing": 78.96,
+      "tail": -10,
+      "upside": 59.95,
+      "available": true,
+      "fullWinNetCents": 5995,
+      "tickets": [
+        {
+          "id": "parlay-3-1",
+          "stakeCents": 1000,
+          "returnCents": 6995,
+          "fullWinNetCents": 5995,
+          "legs": [
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 12.5,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910222",
+              "team": "CHI",
+              "matchup": "BOS at CHI",
+              "ev": 0.16145714285714285,
+              "win": 0.6136,
+              "loss": 0.38639999999999997
+            },
+            {
+              "american": -105,
+              "decimal": 1.9523809523809523,
+              "line": 7.5,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910221",
+              "team": "WAS",
+              "matchup": "WAS at TOR",
+              "ev": 0.1515142857142857,
+              "win": 0.5898,
+              "loss": 0.4102
+            },
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 5.5,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910224",
+              "team": "UTA",
+              "matchup": "NYK at UTA",
+              "ev": 0.0698428571428572,
+              "win": 0.5652,
+              "loss": 0.43479999999999996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "parlay-4",
+      "name": "4-leg parlays",
+      "rule": "Rank the best eligible favorite or spread per game by model net per dollar. Group into disjoint 4-game tickets.",
+      "drawCount": 5000,
+      "totalPayoutCents": 7231266,
+      "profitableDraws": 522,
+      "flatDraws": 0,
+      "losingDraws": 4478,
+      "profitThresholds": [
+        {
+          "percent": 25,
+          "netCents": 250,
+          "draws": 522
+        },
+        {
+          "percent": 50,
+          "netCents": 500,
+          "draws": 522
+        },
+        {
+          "percent": 100,
+          "netCents": 1000,
+          "draws": 522
+        }
+      ],
+      "best": {
+        "netCents": 12853,
+        "draws": 522
+      },
+      "staked": 10,
+      "idle": 40,
+      "net": 4.4625319999999995,
+      "payout": 14.462532000000001,
+      "profitable": 10.440000000000001,
+      "flat": 0,
+      "losing": 89.56,
+      "tail": -10,
+      "upside": 128.53,
+      "available": true,
+      "fullWinNetCents": 12853,
+      "tickets": [
+        {
+          "id": "parlay-4-1",
+          "stakeCents": 1000,
+          "returnCents": 13853,
+          "fullWinNetCents": 12853,
+          "legs": [
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 12.5,
+              "gameTip": "2026-12-31T01:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910222",
+              "team": "CHI",
+              "matchup": "BOS at CHI",
+              "ev": 0.16145714285714285,
+              "win": 0.6136,
+              "loss": 0.38639999999999997
+            },
+            {
+              "american": -105,
+              "decimal": 1.9523809523809523,
+              "line": 7.5,
+              "gameTip": "2026-12-31T00:30Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910221",
+              "team": "WAS",
+              "matchup": "WAS at TOR",
+              "ev": 0.1515142857142857,
+              "win": 0.5898,
+              "loss": 0.4102
+            },
+            {
+              "american": -112,
+              "decimal": 1.8928571428571428,
+              "line": 5.5,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "home",
+              "gameId": "401910224",
+              "team": "UTA",
+              "matchup": "NYK at UTA",
+              "ev": 0.0698428571428572,
+              "win": 0.5652,
+              "loss": 0.43479999999999996
+            },
+            {
+              "american": -102,
+              "decimal": 1.9803921568627452,
+              "line": 3.5,
+              "gameTip": "2026-12-31T02:00Z",
+              "book": "DraftKings",
+              "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+              "capturedAt": "2026-12-31T00:01:10.621483+00:00",
+              "updatedAt": null,
+              "market": "spread",
+              "side": "away",
+              "gameId": "401910223",
+              "team": "PHI",
+              "matchup": "PHI at PHX",
+              "ev": 0.038517647058823545,
+              "win": 0.5244,
+              "loss": 0.4756
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "model": {
+    "version": "V3",
+    "marketWeight": 0.5,
+    "draws": 5000,
+    "injuryAndRest": "archived V2",
+    "forecastArtifact": "2026-12-30-forecasts.json"
+  }
+}

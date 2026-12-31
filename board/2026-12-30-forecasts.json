@@ -1,0 +1,2814 @@
+{
+  "generatedAt": "2026-12-31T00:03:50.662Z",
+  "slateTimezone": "America/Vancouver",
+  "grading": {
+    "convention": "Home team probability and home-minus-away margin. Grade after verified finals. Archived rows have separate origin.",
+    "winnerAccuracy": "Compare homeWin > 0.5 with home won. Treat exact 0.5 as no pick.",
+    "brier": "(homeWin - indicator(home won)) squared",
+    "marginAbsoluteError": "abs(predicted margin - actual home-minus-away score)",
+    "totalAbsoluteError": "abs(predicted total - actual total points)"
+  },
+  "models": {
+    "v1": {
+      "asOf": "2026-12-30T06:20:46.878048+00:00",
+      "generatedAt": "2026-12-30T06:26:41.290894+00:00",
+      "trainingCutoffDate": "2026-12-30",
+      "label": "Archived V1"
+    },
+    "v2": {
+      "asOf": "2026-12-30T06:50:17.123225+00:00",
+      "generatedAt": "2026-12-30T07:34:55.877826+00:00",
+      "trainingCutoffDate": "2026-12-30",
+      "label": "Archived experimental V2",
+      "officialInjuryReport": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_30AM.pdf",
+      "injuryReportReceivedAt": "2026-12-30T06:38:56.697156+00:00",
+      "rest": "Schedule-derived rest",
+      "market": "Retains the archived V1 market weight"
+    },
+    "v3": {
+      "label": "V3 market blend",
+      "marketWeight": 0.5,
+      "injuriesAndRest": "Inherited from archived V2",
+      "market": "Pregame DraftKings spread and total via ESPN"
+    }
+  },
+  "currentOfficialReport": {
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_45PM.pdf",
+    "receivedAt": "2026-12-31T00:01:52.570551+00:00",
+    "reportedAt": "2026-12-30T18:45:00-05:00",
+    "enteredForecast": false,
+    "nextSlateNotYetSubmitted": [
+      "BKN",
+      "SAC",
+      "NOP",
+      "NYK",
+      "PHX"
+    ]
+  },
+  "games": [
+    {
+      "id": "401910220",
+      "date": "2026-12-30",
+      "home": "DET",
+      "away": "NOP",
+      "tip": "2026-12-31T00:00Z",
+      "gradeStatus": "started_final_or_past_scheduled_tip",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "-425"
+          },
+          "away": {
+            "line": null,
+            "american": "+332"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "-9.5",
+            "american": "-117"
+          },
+          "away": {
+            "line": "+9.5",
+            "american": "-103"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o217.5",
+            "american": "-110"
+          },
+          "under": {
+            "line": "u217.5",
+            "american": "-110"
+          }
+        }
+      },
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": -9.5,
+        "total": 220.5,
+        "homeMoneyline": -371,
+        "awayMoneyline": 295,
+        "homeSpreadPrice": -110,
+        "awaySpreadPrice": -110,
+        "overPrice": -106,
+        "underPrice": -115,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 7:00 PM EST",
+          "shortDetail": "12/30 - 7:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 113.71,
+          "awayScore": 110.05,
+          "margin": 3.65,
+          "total": 223.76,
+          "probabilities": {
+            "homeWin": 0.5766,
+            "awayWin": 0.4234,
+            "tie": 0,
+            "homeCover": 0.3598,
+            "awayCover": 0.6402,
+            "spreadPush": 0,
+            "over": 0.5264,
+            "under": 0.4736,
+            "totalPush": 0,
+            "homeBlowout": 0.2132,
+            "awayBlowout": 0.0932
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 113,
+              "p90": 127.1
+            },
+            "awayScore": {
+              "p10": 94,
+              "p50": 109,
+              "p90": 123
+            },
+            "margin": {
+              "p10": -13,
+              "p50": 3,
+              "p90": 24
+            },
+            "total": {
+              "p10": 200,
+              "p50": 221,
+              "p90": 243
+            }
+          },
+          "grading": {
+            "winnerAccuracy": false,
+            "brier": false,
+            "marginAbsoluteError": false,
+            "totalAbsoluteError": false
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2870855301
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 113.83768697766163,
+          "awayScore": 109.03560832511184,
+          "margin": 4.802078652549795,
+          "total": 222.87329530277347,
+          "probabilities": {
+            "homeWin": 0.6024,
+            "awayWin": 0.3976,
+            "tie": 0,
+            "homeCover": 0.39,
+            "awayCover": 0.61,
+            "spreadPush": 0,
+            "over": 0.4994,
+            "under": 0.5006,
+            "totalPush": 0,
+            "homeBlowout": 0.243,
+            "awayBlowout": 0.078
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 113,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 92,
+              "p50": 107.5,
+              "p90": 123
+            },
+            "margin": {
+              "p10": -12,
+              "p50": 4,
+              "p90": 25
+            },
+            "total": {
+              "p10": 199,
+              "p50": 220,
+              "p90": 243
+            }
+          },
+          "grading": {
+            "winnerAccuracy": false,
+            "brier": false,
+            "marginAbsoluteError": false,
+            "totalAbsoluteError": false
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3670161107
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "past scheduled tip or non-pregame status",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910221",
+      "date": "2026-12-30",
+      "home": "TOR",
+      "away": "WAS",
+      "tip": "2026-12-31T00:30Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "-291"
+          },
+          "away": {
+            "line": null,
+            "american": "+237"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "-7.5",
+            "american": "-115"
+          },
+          "away": {
+            "line": "+7.5",
+            "american": "-105"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o218.5",
+            "american": "-113"
+          },
+          "under": {
+            "line": "u218.5",
+            "american": "-107"
+          }
+        }
+      },
+      "eligiblePregameQuote": {
+        "book": "DraftKings",
+        "source": "ESPN NBA scoreboard \u00b7 book update time unknown",
+        "updatedAt": null,
+        "status": "snapshot; exact book update time unavailable",
+        "fetchedAt": "2026-12-31T00:01:10.621Z",
+        "gameId": "401910221",
+        "date": "2026-12-30",
+        "tip": "2026-12-31T00:30Z",
+        "homeCode": "TOR",
+        "awayCode": "WAS",
+        "homeSpread": -7.5,
+        "total": 218.5,
+        "homeMoneyline": -291,
+        "awayMoneyline": 237,
+        "homeSpreadPrice": -115,
+        "awaySpreadPrice": -105,
+        "overPrice": -113,
+        "underPrice": -107
+      },
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": -8.5,
+        "total": 220.5,
+        "homeMoneyline": -293,
+        "awayMoneyline": 238,
+        "homeSpreadPrice": -108,
+        "awaySpreadPrice": -112,
+        "overPrice": -110,
+        "underPrice": -109,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 7:30 PM EST",
+          "shortDetail": "12/30 - 7:30 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 113.32,
+          "awayScore": 110.29,
+          "margin": 3.03,
+          "total": 223.6,
+          "probabilities": {
+            "homeWin": 0.5526,
+            "awayWin": 0.4474,
+            "tie": 0,
+            "homeCover": 0.3642,
+            "awayCover": 0.6358,
+            "spreadPush": 0,
+            "over": 0.5138,
+            "under": 0.4862,
+            "totalPush": 0,
+            "homeBlowout": 0.1986,
+            "awayBlowout": 0.0924
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 112,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 94,
+              "p50": 109,
+              "p90": 124
+            },
+            "margin": {
+              "p10": -13,
+              "p50": 3,
+              "p90": 23
+            },
+            "total": {
+              "p10": 200,
+              "p50": 221,
+              "p90": 244
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2816807287
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 112.2389330815186,
+          "awayScore": 109.72906480068235,
+          "margin": 2.509868280836244,
+          "total": 221.96799788220096,
+          "probabilities": {
+            "homeWin": 0.55,
+            "awayWin": 0.45,
+            "tie": 0,
+            "homeCover": 0.343,
+            "awayCover": 0.657,
+            "spreadPush": 0,
+            "over": 0.4712,
+            "under": 0.5288,
+            "totalPush": 0,
+            "homeBlowout": 0.1942,
+            "awayBlowout": 0.0988
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 93,
+              "p50": 108,
+              "p90": 123
+            },
+            "margin": {
+              "p10": -14,
+              "p50": 2,
+              "p90": 22
+            },
+            "total": {
+              "p10": 197,
+              "p50": 219,
+              "p90": 243
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1746875640
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "origin": "captured pregame quote plus archived V2 via released buildV3",
+          "producedAt": "2026-12-31T00:03:50.637Z",
+          "marketWeight": 0.5,
+          "homeScore": 112.24262205434573,
+          "awayScore": 108.2360432004549,
+          "margin": 4.006578853890829,
+          "total": 220.47866525480063,
+          "probabilities": {
+            "homeWin": 0.5932,
+            "awayWin": 0.4068,
+            "tie": 0,
+            "homeCover": 0.4102,
+            "awayCover": 0.5898,
+            "spreadPush": 0,
+            "over": 0.4828,
+            "under": 0.5172,
+            "totalPush": 0,
+            "homeBlowout": 0.222,
+            "awayBlowout": 0.086
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 92,
+              "p50": 107,
+              "p90": 122
+            },
+            "margin": {
+              "p10": -13,
+              "p50": 4,
+              "p90": 24
+            },
+            "total": {
+              "p10": 196,
+              "p50": 218,
+              "p90": 241
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1746875640
+          }
+        }
+      }
+    },
+    {
+      "id": "401910222",
+      "date": "2026-12-30",
+      "home": "CHI",
+      "away": "BOS",
+      "tip": "2026-12-31T01:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "+445"
+          },
+          "away": {
+            "line": null,
+            "american": "-600"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "+12.5",
+            "american": "-112"
+          },
+          "away": {
+            "line": "-12.5",
+            "american": "-108"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o225.5",
+            "american": "-110"
+          },
+          "under": {
+            "line": "u225.5",
+            "american": "-110"
+          }
+        }
+      },
+      "eligiblePregameQuote": {
+        "book": "DraftKings",
+        "source": "ESPN NBA scoreboard \u00b7 book update time unknown",
+        "updatedAt": null,
+        "status": "snapshot; exact book update time unavailable",
+        "fetchedAt": "2026-12-31T00:01:10.621Z",
+        "gameId": "401910222",
+        "date": "2026-12-30",
+        "tip": "2026-12-31T01:00Z",
+        "homeCode": "CHI",
+        "awayCode": "BOS",
+        "homeSpread": 12.5,
+        "total": 225.5,
+        "homeMoneyline": 445,
+        "awayMoneyline": -600,
+        "homeSpreadPrice": -112,
+        "awaySpreadPrice": -108,
+        "overPrice": -110,
+        "underPrice": -110
+      },
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": 11.5,
+        "total": 226.5,
+        "homeMoneyline": 433,
+        "awayMoneyline": -581,
+        "homeSpreadPrice": -105,
+        "awaySpreadPrice": -115,
+        "overPrice": -106,
+        "underPrice": -114,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 8:00 PM EST",
+          "shortDetail": "12/30 - 8:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 111.03,
+          "awayScore": 114.53,
+          "margin": -3.5,
+          "total": 225.55,
+          "probabilities": {
+            "homeWin": 0.4064,
+            "awayWin": 0.5936,
+            "tie": 0,
+            "homeCover": 0.704,
+            "awayCover": 0.296,
+            "spreadPush": 0,
+            "over": 0.4158,
+            "under": 0.5842,
+            "totalPush": 0,
+            "homeBlowout": 0.1276,
+            "awayBlowout": 0.2024
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 98,
+              "p50": 113,
+              "p90": 128
+            },
+            "margin": {
+              "p10": -21,
+              "p50": -4,
+              "p90": 17
+            },
+            "total": {
+              "p10": 202,
+              "p50": 223,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 271522587
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 110.49422388697509,
+          "awayScore": 115.11243357915377,
+          "margin": -4.618209692178681,
+          "total": 225.60665746612887,
+          "probabilities": {
+            "homeWin": 0.374,
+            "awayWin": 0.626,
+            "tie": 0,
+            "homeCover": 0.6702,
+            "awayCover": 0.3298,
+            "spreadPush": 0,
+            "over": 0.4196,
+            "under": 0.5804,
+            "totalPush": 0,
+            "homeBlowout": 0.121,
+            "awayBlowout": 0.2356
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 109,
+              "p90": 125
+            },
+            "awayScore": {
+              "p10": 98,
+              "p50": 114,
+              "p90": 129
+            },
+            "margin": {
+              "p10": -22,
+              "p50": -5,
+              "p90": 16
+            },
+            "total": {
+              "p10": 202,
+              "p50": 223,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1540649853
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "origin": "captured pregame quote plus archived V2 via released buildV3",
+          "producedAt": "2026-12-31T00:03:50.644Z",
+          "marketWeight": 0.5,
+          "homeScore": 108.9961492579834,
+          "awayScore": 116.40828905276919,
+          "margin": -7.412139794785787,
+          "total": 225.4044383107526,
+          "probabilities": {
+            "homeWin": 0.3036,
+            "awayWin": 0.6964,
+            "tie": 0,
+            "homeCover": 0.6136,
+            "awayCover": 0.3864,
+            "spreadPush": 0,
+            "over": 0.439,
+            "under": 0.561,
+            "totalPush": 0,
+            "homeBlowout": 0.085,
+            "awayBlowout": 0.3232
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 94,
+              "p50": 108,
+              "p90": 124
+            },
+            "awayScore": {
+              "p10": 100,
+              "p50": 115,
+              "p90": 130
+            },
+            "margin": {
+              "p10": -25,
+              "p50": -8,
+              "p90": 13
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1540649853
+          }
+        }
+      }
+    },
+    {
+      "id": "401910223",
+      "date": "2026-12-30",
+      "home": "PHX",
+      "away": "PHI",
+      "tip": "2026-12-31T02:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "-172"
+          },
+          "away": {
+            "line": null,
+            "american": "+145"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "-3.5",
+            "american": "-119"
+          },
+          "away": {
+            "line": "+3.5",
+            "american": "-102"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o221.5",
+            "american": "-109"
+          },
+          "under": {
+            "line": "u221.5",
+            "american": "-111"
+          }
+        }
+      },
+      "eligiblePregameQuote": {
+        "book": "DraftKings",
+        "source": "ESPN NBA scoreboard \u00b7 book update time unknown",
+        "updatedAt": null,
+        "status": "snapshot; exact book update time unavailable",
+        "fetchedAt": "2026-12-31T00:01:10.621Z",
+        "gameId": "401910223",
+        "date": "2026-12-30",
+        "tip": "2026-12-31T02:00Z",
+        "homeCode": "PHX",
+        "awayCode": "PHI",
+        "homeSpread": -3.5,
+        "total": 221.5,
+        "homeMoneyline": -172,
+        "awayMoneyline": 145,
+        "homeSpreadPrice": -119,
+        "awaySpreadPrice": -102,
+        "overPrice": -109,
+        "underPrice": -111
+      },
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": -4.5,
+        "total": 219.5,
+        "homeMoneyline": -167,
+        "awayMoneyline": 141,
+        "homeSpreadPrice": -104,
+        "awaySpreadPrice": -116,
+        "overPrice": -108,
+        "underPrice": -112,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 9:00 PM EST",
+          "shortDetail": "12/30 - 9:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 112.47,
+          "awayScore": 110.98,
+          "margin": 1.49,
+          "total": 223.45,
+          "probabilities": {
+            "homeWin": 0.527,
+            "awayWin": 0.473,
+            "tie": 0,
+            "homeCover": 0.4212,
+            "awayCover": 0.5788,
+            "spreadPush": 0,
+            "over": 0.539,
+            "under": 0.461,
+            "totalPush": 0,
+            "homeBlowout": 0.161,
+            "awayBlowout": 0.115
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 111,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 125
+            },
+            "margin": {
+              "p10": -15,
+              "p50": 1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2321981343
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 113.10332820483343,
+          "awayScore": 110.34385150391182,
+          "margin": 2.75947670092161,
+          "total": 223.44717970874524,
+          "probabilities": {
+            "homeWin": 0.551,
+            "awayWin": 0.449,
+            "tie": 0,
+            "homeCover": 0.449,
+            "awayCover": 0.551,
+            "spreadPush": 0,
+            "over": 0.5416,
+            "under": 0.4584,
+            "totalPush": 0,
+            "homeBlowout": 0.1826,
+            "awayBlowout": 0.0944
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 94,
+              "p50": 109,
+              "p90": 124
+            },
+            "margin": {
+              "p10": -14,
+              "p50": 3,
+              "p90": 23
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2021944533
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "origin": "captured pregame quote plus archived V2 via released buildV3",
+          "producedAt": "2026-12-31T00:03:50.649Z",
+          "marketWeight": 0.5,
+          "homeScore": 112.98555213655561,
+          "awayScore": 110.14590100260787,
+          "margin": 2.83965113394774,
+          "total": 223.13145313916348,
+          "probabilities": {
+            "homeWin": 0.551,
+            "awayWin": 0.449,
+            "tie": 0,
+            "homeCover": 0.4756,
+            "awayCover": 0.5244,
+            "spreadPush": 0,
+            "over": 0.48,
+            "under": 0.52,
+            "totalPush": 0,
+            "homeBlowout": 0.1848,
+            "awayBlowout": 0.0918
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 94,
+              "p50": 109,
+              "p90": 124
+            },
+            "margin": {
+              "p10": -14,
+              "p50": 3,
+              "p90": 23
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2021944533
+          }
+        }
+      }
+    },
+    {
+      "id": "401910224",
+      "date": "2026-12-30",
+      "home": "UTA",
+      "away": "NYK",
+      "tip": "2026-12-31T02:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "+177"
+          },
+          "away": {
+            "line": null,
+            "american": "-213"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "+5.5",
+            "american": "-112"
+          },
+          "away": {
+            "line": "-5.5",
+            "american": "-108"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o224.5",
+            "american": "-110"
+          },
+          "under": {
+            "line": "u224.5",
+            "american": "-110"
+          }
+        }
+      },
+      "eligiblePregameQuote": {
+        "book": "DraftKings",
+        "source": "ESPN NBA scoreboard \u00b7 book update time unknown",
+        "updatedAt": null,
+        "status": "snapshot; exact book update time unavailable",
+        "fetchedAt": "2026-12-31T00:01:10.621Z",
+        "gameId": "401910224",
+        "date": "2026-12-30",
+        "tip": "2026-12-31T02:00Z",
+        "homeCode": "UTA",
+        "awayCode": "NYK",
+        "homeSpread": 5.5,
+        "total": 224.5,
+        "homeMoneyline": 177,
+        "awayMoneyline": -213,
+        "homeSpreadPrice": -112,
+        "awaySpreadPrice": -108,
+        "overPrice": -110,
+        "underPrice": -110
+      },
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": 5.5,
+        "total": 226.5,
+        "homeMoneyline": 181,
+        "awayMoneyline": -217,
+        "homeSpreadPrice": -108,
+        "awaySpreadPrice": -112,
+        "overPrice": -110,
+        "underPrice": -110,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 9:00 PM EST",
+          "shortDetail": "12/30 - 9:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 111.83,
+          "awayScore": 113.34,
+          "margin": -1.51,
+          "total": 225.17,
+          "probabilities": {
+            "homeWin": 0.4532,
+            "awayWin": 0.5468,
+            "tie": 0,
+            "homeCover": 0.5866,
+            "awayCover": 0.4134,
+            "spreadPush": 0,
+            "over": 0.4142,
+            "under": 0.5858,
+            "totalPush": 0,
+            "homeBlowout": 0.1496,
+            "awayBlowout": 0.1608
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 110,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -20,
+              "p50": -2,
+              "p90": 19
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 144252765
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 112.38380023076755,
+          "awayScore": 113.02800109881193,
+          "margin": -0.6442008680443791,
+          "total": 225.41180132957948,
+          "probabilities": {
+            "homeWin": 0.4696,
+            "awayWin": 0.5304,
+            "tie": 0,
+            "homeCover": 0.6186,
+            "awayCover": 0.3814,
+            "spreadPush": 0,
+            "over": 0.419,
+            "under": 0.581,
+            "totalPush": 0,
+            "homeBlowout": 0.1566,
+            "awayBlowout": 0.1464
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 96.90000000000003,
+              "p50": 112,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -18,
+              "p50": -1,
+              "p90": 20
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2516647502
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "origin": "captured pregame quote plus archived V2 via released buildV3",
+          "producedAt": "2026-12-31T00:03:50.653Z",
+          "marketWeight": 0.5,
+          "homeScore": 111.2558668205117,
+          "awayScore": 113.51866739920794,
+          "margin": -2.2628005786962433,
+          "total": 224.77453421971964,
+          "probabilities": {
+            "homeWin": 0.441,
+            "awayWin": 0.559,
+            "tie": 0,
+            "homeCover": 0.5652,
+            "awayCover": 0.4348,
+            "spreadPush": 0,
+            "over": 0.449,
+            "under": 0.551,
+            "totalPush": 0,
+            "homeBlowout": 0.1424,
+            "awayBlowout": 0.1792
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 110,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -20,
+              "p50": -3,
+              "p90": 18
+            },
+            "total": {
+              "p10": 201,
+              "p50": 222,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2516647502
+          }
+        }
+      }
+    },
+    {
+      "id": "401910225",
+      "date": "2026-12-30",
+      "home": "GSW",
+      "away": "HOU",
+      "tip": "2026-12-31T03:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": {
+        "book": "Draft Kings",
+        "providerId": "100",
+        "publishedAt": null,
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "moneyline": {
+          "home": {
+            "line": null,
+            "american": "+155"
+          },
+          "away": {
+            "line": null,
+            "american": "-185"
+          }
+        },
+        "spread": {
+          "home": {
+            "line": "+4.5",
+            "american": "-108"
+          },
+          "away": {
+            "line": "-4.5",
+            "american": "-112"
+          }
+        },
+        "total": {
+          "over": {
+            "line": "o219.5",
+            "american": "-115"
+          },
+          "under": {
+            "line": "u219.5",
+            "american": "-105"
+          }
+        }
+      },
+      "eligiblePregameQuote": {
+        "book": "DraftKings",
+        "source": "ESPN NBA scoreboard \u00b7 book update time unknown",
+        "updatedAt": null,
+        "status": "snapshot; exact book update time unavailable",
+        "fetchedAt": "2026-12-31T00:01:10.621Z",
+        "gameId": "401910225",
+        "date": "2026-12-30",
+        "tip": "2026-12-31T03:00Z",
+        "homeCode": "GSW",
+        "awayCode": "HOU",
+        "homeSpread": 4.5,
+        "total": 219.5,
+        "homeMoneyline": 155,
+        "awayMoneyline": -185,
+        "homeSpreadPrice": -108,
+        "awaySpreadPrice": -112,
+        "overPrice": -115,
+        "underPrice": -105
+      },
+      "archivedV1Odds": {
+        "book": "Draft Kings",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230&limit=1000",
+        "updatedAt": null,
+        "homeSpread": 6.5,
+        "total": 219.5,
+        "homeMoneyline": 234,
+        "awayMoneyline": -288,
+        "homeSpreadPrice": -104,
+        "awaySpreadPrice": -116,
+        "overPrice": -105,
+        "underPrice": -115,
+        "fetchedAt": "2026-12-30T06:20:44.768103+00:00",
+        "status": "snapshot; exact book update time unavailable"
+      },
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+        "receivedAt": "2026-12-31T00:01:10.621483+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Wed, December 30th at 10:00 PM EST",
+          "shortDetail": "12/30 - 10:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 111.05,
+          "awayScore": 112.88,
+          "margin": -1.83,
+          "total": 223.93,
+          "probabilities": {
+            "homeWin": 0.4232,
+            "awayWin": 0.5768,
+            "tie": 0,
+            "homeCover": 0.6018,
+            "awayCover": 0.3982,
+            "spreadPush": 0,
+            "over": 0.566,
+            "under": 0.434,
+            "totalPush": 0,
+            "homeBlowout": 0.1338,
+            "awayBlowout": 0.1668
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 125.1
+            },
+            "awayScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -19,
+              "p50": -3,
+              "p90": 18
+            },
+            "total": {
+              "p10": 200,
+              "p50": 222,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3899130751
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0.25,
+          "homeScore": 111.00566967371269,
+          "awayScore": 112.39291952863672,
+          "margin": -1.3872498549240362,
+          "total": 223.3985892023494,
+          "probabilities": {
+            "homeWin": 0.4312,
+            "awayWin": 0.5688,
+            "tie": 0,
+            "homeCover": 0.6186,
+            "awayCover": 0.3814,
+            "spreadPush": 0,
+            "over": 0.5534,
+            "under": 0.4466,
+            "totalPush": 0,
+            "homeBlowout": 0.1394,
+            "awayBlowout": 0.1586
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 112,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -19,
+              "p50": -3,
+              "p90": 18
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1681774171
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "origin": "captured pregame quote plus archived V2 via released buildV3",
+          "producedAt": "2026-12-31T00:03:50.656Z",
+          "marketWeight": 0.5,
+          "homeScore": 110.00377978247514,
+          "awayScore": 112.09527968575782,
+          "margin": -2.0914999032826813,
+          "total": 222.09905946823295,
+          "probabilities": {
+            "homeWin": 0.4312,
+            "awayWin": 0.5688,
+            "tie": 0,
+            "homeCover": 0.5242,
+            "awayCover": 0.4758,
+            "spreadPush": 0,
+            "over": 0.5188,
+            "under": 0.4812,
+            "totalPush": 0,
+            "homeBlowout": 0.131,
+            "awayBlowout": 0.1744
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 94,
+              "p50": 109,
+              "p90": 125
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -20,
+              "p50": -3,
+              "p90": 18
+            },
+            "total": {
+              "p10": 198,
+              "p50": 220,
+              "p90": 243
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1681774171
+          }
+        }
+      }
+    },
+    {
+      "id": "401910226",
+      "date": "2026-12-31",
+      "home": "CHA",
+      "away": "SAS",
+      "tip": "2026-12-31T18:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 1:00 PM EST",
+          "shortDetail": "12/31 - 1:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 111.26,
+          "awayScore": 111.92,
+          "margin": -0.66,
+          "total": 223.19,
+          "probabilities": {
+            "homeWin": 0.4916,
+            "awayWin": 0.5084,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1552,
+            "awayBlowout": 0.1454
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -17,
+              "p50": -1,
+              "p90": 20
+            },
+            "total": {
+              "p10": 198,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3145314956
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 111.38140214070425,
+          "awayScore": 111.78061176846884,
+          "margin": -0.39920962776459135,
+          "total": 223.16201390917308,
+          "probabilities": {
+            "homeWin": 0.4918,
+            "awayWin": 0.5082,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1562,
+            "awayBlowout": 0.1402
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 110,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 126.10000000000036
+            },
+            "margin": {
+              "p10": -17,
+              "p50": -1,
+              "p90": 20
+            },
+            "total": {
+              "p10": 198,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3986280654
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910227",
+      "date": "2026-12-31",
+      "home": "ATL",
+      "away": "MIL",
+      "tip": "2026-12-31T20:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 3:00 PM EST",
+          "shortDetail": "12/31 - 3:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.65,
+          "awayScore": 111.68,
+          "margin": 1.96,
+          "total": 225.33,
+          "probabilities": {
+            "homeWin": 0.5256,
+            "awayWin": 0.4744,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1866,
+            "awayBlowout": 0.11
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 112,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -15,
+              "p50": 2,
+              "p90": 23
+            },
+            "total": {
+              "p10": 200,
+              "p50": 222,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3858696079
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.65727319217659,
+          "awayScore": 111.16867195186836,
+          "margin": 2.4886012403082276,
+          "total": 224.82594514404497,
+          "probabilities": {
+            "homeWin": 0.526,
+            "awayWin": 0.474,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1974,
+            "awayBlowout": 0.1036
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 112,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 109,
+              "p90": 125
+            },
+            "margin": {
+              "p10": -15,
+              "p50": 3,
+              "p90": 23
+            },
+            "total": {
+              "p10": 200,
+              "p50": 222,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3913474921
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910228",
+      "date": "2026-12-31",
+      "home": "CLE",
+      "away": "LAC",
+      "tip": "2026-12-31T20:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 3:00 PM EST",
+          "shortDetail": "12/31 - 3:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.56,
+          "awayScore": 112.29,
+          "margin": 1.27,
+          "total": 225.86,
+          "probabilities": {
+            "homeWin": 0.5194,
+            "awayWin": 0.4806,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.166,
+            "awayBlowout": 0.1206
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 112,
+              "p90": 129
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 1,
+              "p90": 22
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2360033821
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.64798071081124,
+          "awayScore": 112.16870327436767,
+          "margin": 1.4792774364435672,
+          "total": 225.8166839851789,
+          "probabilities": {
+            "homeWin": 0.5196,
+            "awayWin": 0.4804,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1678,
+            "awayBlowout": 0.119
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 98,
+              "p50": 112,
+              "p90": 129
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 2,
+              "p90": 22
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 692144229
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910229",
+      "date": "2026-12-31",
+      "home": "IND",
+      "away": "ORL",
+      "tip": "2026-12-31T20:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 3:00 PM EST",
+          "shortDetail": "12/31 - 3:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.4,
+          "awayScore": 111.88,
+          "margin": 0.52,
+          "total": 224.28,
+          "probabilities": {
+            "homeWin": 0.5048,
+            "awayWin": 0.4952,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1584,
+            "awayBlowout": 0.1182
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 110,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3263996959
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.46188716925839,
+          "awayScore": 111.78797083194878,
+          "margin": 0.6739163373096062,
+          "total": 224.24985800120717,
+          "probabilities": {
+            "homeWin": 0.5054,
+            "awayWin": 0.4946,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1622,
+            "awayBlowout": 0.1172
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127.10000000000036
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 110,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 815077784
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910230",
+      "date": "2026-12-31",
+      "home": "MIN",
+      "away": "DEN",
+      "tip": "2026-12-31T21:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 4:00 PM EST",
+          "shortDetail": "12/31 - 4:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.2,
+          "awayScore": 112.26,
+          "margin": 0.93,
+          "total": 225.46,
+          "probabilities": {
+            "homeWin": 0.5106,
+            "awayWin": 0.4894,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1684,
+            "awayBlowout": 0.122
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 112,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 1,
+              "p90": 22
+            },
+            "total": {
+              "p10": 199,
+              "p50": 222,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 1596218759
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.19713990710765,
+          "awayScore": 112.34163088113404,
+          "margin": 0.8555090259736176,
+          "total": 225.5387707882417,
+          "probabilities": {
+            "homeWin": 0.5106,
+            "awayWin": 0.4894,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.167,
+            "awayBlowout": 0.1238
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 112,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -16,
+              "p50": 1,
+              "p90": 22
+            },
+            "total": {
+              "p10": 200,
+              "p50": 222,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2281020154
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910231",
+      "date": "2026-12-31",
+      "home": "SAC",
+      "away": "BKN",
+      "tip": "2026-12-31T23:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 6:00 PM EST",
+          "shortDetail": "12/31 - 6:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.36,
+          "awayScore": 112.59,
+          "margin": -0.22,
+          "total": 224.95,
+          "probabilities": {
+            "homeWin": 0.502,
+            "awayWin": 0.498,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.16,
+            "awayBlowout": 0.136
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -17,
+              "p50": 1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 222,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2202786286
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.2221025132687,
+          "awayScore": 112.70822325113434,
+          "margin": -0.48612073786564736,
+          "total": 224.93032576440305,
+          "probabilities": {
+            "homeWin": 0.502,
+            "awayWin": 0.498,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1564,
+            "awayBlowout": 0.141
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -17,
+              "p50": 1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 222,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2471824232
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910232",
+      "date": "2026-12-31",
+      "home": "NOP",
+      "away": "LAL",
+      "tip": "2027-01-01T01:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 8:00 PM EST",
+          "shortDetail": "12/31 - 8:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.63,
+          "awayScore": 113.21,
+          "margin": -0.58,
+          "total": 225.84,
+          "probabilities": {
+            "homeWin": 0.4894,
+            "awayWin": 0.5106,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1504,
+            "awayBlowout": 0.1488
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 97,
+              "p50": 111,
+              "p90": 128
+            },
+            "margin": {
+              "p10": -18,
+              "p50": -1,
+              "p90": 19
+            },
+            "total": {
+              "p10": 200,
+              "p50": 223,
+              "p90": 246
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 141263826
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 111.9106365772516,
+          "awayScore": 113.96375297955366,
+          "margin": -2.0531164023020665,
+          "total": 225.87438955680526,
+          "probabilities": {
+            "homeWin": 0.458,
+            "awayWin": 0.542,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1396,
+            "awayBlowout": 0.1782
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 126
+            },
+            "awayScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 128
+            },
+            "margin": {
+              "p10": -19,
+              "p50": -3,
+              "p90": 18
+            },
+            "total": {
+              "p10": 200,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2400818070
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910233",
+      "date": "2026-12-31",
+      "home": "OKC",
+      "away": "MIA",
+      "tip": "2027-01-01T01:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 8:00 PM EST",
+          "shortDetail": "12/31 - 8:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.56,
+          "awayScore": 112.43,
+          "margin": 1.13,
+          "total": 225.99,
+          "probabilities": {
+            "homeWin": 0.5222,
+            "awayWin": 0.4778,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1808,
+            "awayBlowout": 0.126
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 130
+            },
+            "awayScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -17,
+              "p50": 1,
+              "p90": 22
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 842174191
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 113.56993829866582,
+          "awayScore": 112.4088074028675,
+          "margin": 1.1611308957983226,
+          "total": 225.9787457015333,
+          "probabilities": {
+            "homeWin": 0.5222,
+            "awayWin": 0.4778,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1808,
+            "awayBlowout": 0.1252
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 97,
+              "p50": 112,
+              "p90": 130
+            },
+            "awayScore": {
+              "p10": 95.90000000000003,
+              "p50": 111,
+              "p90": 127
+            },
+            "margin": {
+              "p10": -17,
+              "p50": 1,
+              "p90": 22
+            },
+            "total": {
+              "p10": 201,
+              "p50": 223,
+              "p90": 247
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 3975660997
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    },
+    {
+      "id": "401910234",
+      "date": "2026-12-31",
+      "home": "PHX",
+      "away": "NYK",
+      "tip": "2027-01-01T02:00Z",
+      "gradeStatus": "pregame_at_capture_and_run",
+      "observedQuote": null,
+      "eligiblePregameQuote": null,
+      "archivedV1Odds": null,
+      "scoreboard": {
+        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+        "receivedAt": "2026-12-31T00:01:10.603628+00:00",
+        "status": {
+          "id": "1",
+          "name": "STATUS_SCHEDULED",
+          "state": "pre",
+          "completed": false,
+          "description": "Scheduled",
+          "detail": "Thu, December 31st at 9:00 PM EST",
+          "shortDetail": "12/31 - 9:00 PM EST"
+        }
+      },
+      "forecasts": {
+        "v1": {
+          "version": "V1",
+          "origin": "archival release forecast",
+          "producedAt": "2026-12-30T06:26:41.290894+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.13,
+          "awayScore": 111.85,
+          "margin": 0.27,
+          "total": 223.98,
+          "probabilities": {
+            "homeWin": 0.4998,
+            "awayWin": 0.5002,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.1678,
+            "awayBlowout": 0.1352
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 111,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -17,
+              "p50": -1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 244
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 2050092247
+          }
+        },
+        "v2": {
+          "version": "V2",
+          "origin": "archival experimental release forecast",
+          "producedAt": "2026-12-30T07:34:55.877826+00:00",
+          "marketWeight": 0,
+          "homeScore": 112.27559617156125,
+          "awayScore": 111.78805686623903,
+          "margin": 0.48753930532221545,
+          "total": 224.0636530378003,
+          "probabilities": {
+            "homeWin": 0.4998,
+            "awayWin": 0.5002,
+            "tie": 0,
+            "homeCover": null,
+            "awayCover": null,
+            "spreadPush": null,
+            "over": null,
+            "under": null,
+            "totalPush": null,
+            "homeBlowout": 0.17,
+            "awayBlowout": 0.1314
+          },
+          "percentiles": {
+            "homeScore": {
+              "p10": 96,
+              "p50": 111,
+              "p90": 128
+            },
+            "awayScore": {
+              "p10": 95,
+              "p50": 110,
+              "p90": 126
+            },
+            "margin": {
+              "p10": -16,
+              "p50": -1,
+              "p90": 21
+            },
+            "total": {
+              "p10": 199,
+              "p50": 221,
+              "p90": 245
+            }
+          },
+          "grading": {
+            "winnerAccuracy": true,
+            "brier": true,
+            "marginAbsoluteError": true,
+            "totalAbsoluteError": true
+          },
+          "simulation": {
+            "count": 5000,
+            "seed": 417832294
+          }
+        },
+        "v3": {
+          "version": "V3",
+          "marketWeight": 0.5,
+          "unavailable": "no qualifying DraftKings quote",
+          "gradeEligible": false
+        }
+      }
+    }
+  ]
+}
